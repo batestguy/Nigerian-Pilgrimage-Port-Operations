@@ -1,4 +1,4 @@
-param([string][ValidatePattern('^\d{2}$')]$Version='08')
+param([string][ValidatePattern('^\d{2}$')]$Version='16')
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $dir="$pwd\Public\Reports"
@@ -173,41 +173,21 @@ try{
     . ./ExecutivePreview.ps1
    }
    {$_ -in 3,4} { . ./SchedulePreview.ps1 }
-   6 {
-    Paint 'A5:H5' $orange
-    Paint 'A12:H12' $paper
-    Paint 'A14:H14' $paper
-    $s.Range('A7:H7').Merge()
-    $s.Range('A7').Value2='    December coverage    /    1 of 31 dates captured'
-    Paint 'A7:H7' $violet $white
-    $s.Range('A8:H8').Merge()
-    $s.Range('A8').Value2='    19 December at 08:49 WAT     •     No verified 17:00 queue observation'
-    Paint 'A8:H8' $paper
-   }
-   7 {
-    $s.Tab.Color=$orange
-    Paint 'A4:H4' $orange
-    $s.Range('A4').Value2='Working notes only. Use Record decision on Home for formal review.'
-    $at=$t.ListRows.Count+10
-    Paint "A$($at):H$at" $purple $white
-    foreach($j in 1..3){$r=$at+$j;Paint "B$($r):F$r" $paper}
-   }
+   5 { . ./CargoPreview.ps1 }
+   6 { . ./PerformancePreview.ps1 }
+   7 { . ./ExceptionsPreview.ps1 }
   }
  }
  $s=$b.Sheets.Item('Reports')
  $s.Tab.Color=$cyan
  foreach($k in 0,24,48){
   Add-PortHeader ($k+1)
-  foreach($j in 1..24){
+  foreach($j in 21..24){
    $row=$j+$k
-   $addr="A$($row):H$row"
-   if($j -eq 1){Paint $addr $purple $white}
-   elseif($j -eq 3){Paint $addr $orange}
-   elseif($j -in 7,20 -or $row -in 14,35,60,65){Paint $addr $violet $white}
-   elseif($j -eq 2 -or $row -in 8,13,32,36){Paint $addr $cyan}
-   elseif($j -in 5,21,23 -or $row -in 9,11,33,37,39){Paint $addr $paper}
+   Paint "A$($row):H$row" $(if($j%2){$paper}else{$white})
   }
  }
+ . ./ReportsPreview.ps1
  $left=$photos['Reports1.jpg']
  $right=$photos['Reports2.jpg']
  $s.PageSetup.CenterFooter="&8Illustrative images, cropped   /   $($left.Author) • $($left.License)   /   $($right.Author) • $($right.License)   /   Credits on Home"

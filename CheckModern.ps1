@@ -1,4 +1,4 @@
-param([string]$Version='08')
+param([string]$Version='16')
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $x=New-Object -ComObject Excel.Application
@@ -71,10 +71,38 @@ try{
   $x.CalculateFull()
   if($berth.Range('A5').Text -ne 'No matches' -or $berth.Range('C4').Text -match '#|%'){throw 'Empty berth selection'}
  }
+ if([int]$Version -ge 16){
+  $cargo=$b.Sheets.Item('Cargo Analysis')
+  $ct=$cargo.ListObjects.Item(1).Range
+  if($ct.Columns.Count -ne 7 -or $cargo.Range('J1').Value2 -ne 56340 -or $cargo.Range('J2').Value2 -ne 13199.297){throw 'Cargo totals'}
+  $null=$ct.AutoFilter(3,'CONTAINER')
+  $x.CalculateFull()
+  if($cargo.Range('J1').Text -or $cargo.Range('J2').Text){throw 'Container units'}
+  $perf=$b.Sheets.Item('Performance')
+  if($perf.Range('G8').Text -notmatch '3.2%' -or $perf.Range('G9').Text -notmatch '0 of 56'){throw 'Coverage'}
+  $issues=$b.Sheets.Item('Exceptions')
+  if($issues.Range('A5').Text -ne '82 visible' -or $issues.Range('B94').Validation.Type -ne 3){throw 'Review notes'}
+  $null=$issues.ListObjects.Item(1).Range.AutoFilter(4,'Duplicate')
+  $x.CalculateFull()
+  if($issues.Range('D4').Text -notmatch '100.0%'){throw 'Duplicate filter'}
+  $reports=$b.Sheets.Item('Reports')
+  if($reports.Range('D13').Value2 -ne 161 -or $reports.Range('F13').Value2 -ne 33 -or $reports.Range('H12').Text -ne '69.7%' -or $reports.Range('H60').Text -ne '55.6%'){throw 'Report filter isolation'}
+  foreach($r in 5,29,53){
+   if($reports.Range("G$r").Hyperlinks.Item(1).SubAddress -ne "'Reports'!A49"){throw 'Report navigation'}
+  }
+ }
  $b.Close($false)
  $preview=pdftotext -layout "Public/Reports/Modern-Home-$Version.pdf" - | Out-String
  foreach($label in '9.1%','3.0%','18.2%','69.7%'){if(!$preview.Contains($label)){throw "Missing printed share $label"}}
  $text=pdftotext -layout "Public/Reports/Modern-Reports-$Version.pdf" - | Out-String
  if([regex]::Matches($text,'Source appendix').Count -ne 3 -or [regex]::Matches($text,'Queue-v1').Count -ne 3 -or $text -notmatch '56,340'){throw 'Report content'}
+ if([int]$Version -ge 16){
+  $pages=@($text.Split([char]12) | Where-Object {$_.Trim()})
+  if($pages.Count -ne 3){throw 'Report page count'}
+  foreach($i in 0..2){
+   $heading=@('Daily brief','Weekly comparison','Monthly report')[$i]
+   if($pages[$i].TrimStart() -notmatch ('^0'+($i+1)+'\s+/\s+'+$heading) -or $pages[$i] -notmatch 'DRAFT' -or $pages[$i] -notmatch 'Source appendix'){throw "Page layout $heading"}
+  }
+ }
  'Passed workbook and report checks'
 }finally{$x.Quit()}

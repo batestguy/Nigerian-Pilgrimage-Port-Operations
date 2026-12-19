@@ -4,7 +4,11 @@ An Excel pilot for reviewing a Nigerian Ports Authority shipping snapshot from A
 
 ## Stage 7B â€¢ Modern Digital public dashboard
 
-Open the [public workbook](Public/Reports/Public-Modern-08.xlsm), [Home preview](Public/Reports/Modern-Home-08.pdf), [Executive Summary](Public/Reports/Modern-Executive-08.pdf), [Vessel Schedule](Public/Reports/Modern-Schedule-08.pdf), [Berth Monitor](Public/Reports/Modern-Berth-08.pdf) or [three report previews](Public/Reports/Modern-Reports-08.pdf). The Home chart shows counts and percentages of the 33 listed rows. It stays on the full snapshot when another sheet is filtered. Select the photo credits link beneath the Home photographs for sources and licences.
+Open the [public workbook](Public/Reports/Public-Modern-16.xlsm) or read the [daily, weekly and monthly reports](Public/Reports/Modern-Reports-16.pdf). In Excel, the links above each report jump to Daily, Weekly, Monthly or Home.
+
+**Sheet previews**  [Home](Public/Reports/Modern-Home-16.pdf) · [Executive Summary](Public/Reports/Modern-Executive-16.pdf) · [Vessel Schedule](Public/Reports/Modern-Schedule-16.pdf) · [Berth Monitor](Public/Reports/Modern-Berth-16.pdf) · [Cargo Analysis](Public/Reports/Modern-Cargo-16.pdf) · [Performance](Public/Reports/Modern-Performance-16.pdf) · [Exceptions](Public/Reports/Modern-Exceptions-16.pdf)
+
+The Home chart shows counts and percentages of the 33 listed rows. It stays on the full snapshot when another sheet is filtered. Select the photo credits link beneath the Home photographs for sources and licences.
 
 The [design notes](DESIGN.md) cover calculations, image use and reproduction. This is the visual review edition. The approved export process still uses the original fixed reporting files.
 

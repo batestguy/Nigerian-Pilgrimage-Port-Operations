@@ -33,13 +33,13 @@ Open the [public register](Public/Archive/Public-Apapa-20261219T074931Z/Register
 
 ## Visual review before Stage 8
 
-The owner selected Modern Digital and retained the Home layout and Apapa photographs. Start with [Public Modern 08](Public/Reports/Public-Modern-08.xlsm) and [design notes](DESIGN.md). Each of the seven remaining tabs has its own photo pair. The chart percentages use all 33 listed rows. Keep this edition separate from the pinned approved export template until release validation.
+The owner selected Modern Digital and retained the Home layout and Apapa photographs. Start with [Public Modern 16](Public/Reports/Public-Modern-16.xlsm) and [design notes](DESIGN.md). Each of the seven remaining tabs has its own photo pair. The chart percentages use all 33 listed rows. Keep this edition separate from the pinned approved export template until release validation.
 
-The owner accepted Executive Summary in version 04 and Vessel Schedule in version 06. Version 08 includes both and the new [Berth Monitor preview](Public/Reports/Modern-Berth-08.pdf). Start there for owner review, then continue to Cargo Analysis. The public snapshot remains a draft.
+All eight tabs now have a design preview. The owner liked Performance in version 12. Version 16 brings together Cargo Analysis, Performance, Exceptions and [Reports](Public/Reports/Modern-Reports-16.pdf). Review the three report pages with the owner next. The snapshot remains a draft. No operational decision has been recorded by this design work.
 
-Run ./CheckModern.ps1 -Version '08' to check the workbook and previews. The schedule filter shows 33 listed rows, including 23 departed. Berth Monitor shows 68 source rows. The Road filter leaves one listed and three quarantined rows. Selecting vacant labels there yields no matches. Neither filter changes Home.
+Run ./CheckModern.ps1 -Version '16' in the original Excel build environment. The first report design moved the source count and split titles across printed pages. Version 16 preserves Reports D13 (161) and F13 (33), resets the breaks before rows 25 and 49 and checks the heading and sources on each PDF page. Daily percentages use all listed rows. Monthly cargo is limited to expected imports from the single morning capture. Filters elsewhere must leave these figures unchanged.
 
-Version 04 passed the workbook and printed preview checks, public and sample count checks, synthetic review, dashboard filters and the disposable operator approval, export and recovery test. The live operator trial remains pending.
+Version 16 passed CheckModern. Check, CheckReview, CheckDashboard and CheckOperator also passed, including synthetic approval, export and recovery. The timed Stage 8 operator trial remains pending. Rebuild with a fresh version when editing. Keep the original export template and pilot files unchanged.
 
 ## Stage 8 handoff
 

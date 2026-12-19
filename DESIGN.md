@@ -4,7 +4,7 @@ Use Modern Digital throughout the public workbook. Deep purple #23144C anchors t
 
 ## Worksheet plan
 
-The [public design workbook](Public/Reports/Public-Modern-08.xlsm) keeps the selected Home layout and uses a distinct pair of embedded photographs for each of the eight tabs. Reports repeats its pair across the three printed pages. The images illustrate maritime work. Only the two photographs on Home represent Apapa. No operational figure comes from a photograph.
+The [public design workbook](Public/Reports/Public-Modern-16.xlsm) keeps the selected Home layout and uses a distinct pair of embedded photographs for each of the eight tabs. Reports repeats its pair across the three printed pages. The images illustrate maritime work. Only the two photographs on Home represent Apapa. No operational figure comes from a photograph.
 
 The Home chart takes the four listed counts from Executive Summary C8:C11. The linked labels in hidden Home cells N1:N4 divide each count by Home E7 and round to one decimal place. Local filters do not change the denominator. The 161 original rows include 46 vacant labels, 80 held rows, one duplicate and one unresolved link outside this denominator.
 
@@ -15,13 +15,21 @@ The Home chart takes the four listed counts from Executive Summary C8:C11. The l
 | Berthed | 6 | 18.2% |
 | Departed | 23 | 69.7% |
 
-The [Executive Summary](Public/Reports/Modern-Executive-08.pdf) follows its own list filter. Its four figures show source rows, listed rows, excluded rows and the share listed. The left bars divide by all visible source rows (161 initially). The right bars divide by excluded rows (128 initially). Held rows therefore account for 49.7% of the source and 62.5% of exclusions. The table divides each list's listed count by its own source count. A dash marks an undefined percentage.
+The [Executive Summary](Public/Reports/Modern-Executive-16.pdf) follows its own list filter. Its four figures show source rows, listed rows, excluded rows and the share listed. The left bars divide by all visible source rows (161 initially). The right bars divide by excluded rows (128 initially). Held rows therefore account for 49.7% of the source and 62.5% of exclusions. The table divides each list's listed count by its own source count. A dash marks an undefined percentage.
 
-[Vessel Schedule](Public/Reports/Modern-Schedule-08.pdf) shows the four lists as shares of visible rows. The separate listed count overlaps these categories. Bold vessel names and coloured treatment cells help readers locate individual records.
+[Vessel Schedule](Public/Reports/Modern-Schedule-16.pdf) shows the four lists as shares of visible rows. The separate listed count overlaps these categories. Bold vessel names and coloured treatment cells help readers locate individual records.
 
-[Berth Monitor](Public/Reports/Modern-Berth-08.pdf) highlights locations. Its 68 rows include 7 listed, 46 vacant labels, 13 quarantined, one duplicate and one unresolved link. These percentages describe records. Locations can repeat, so the figures cannot establish live occupancy or queue size. Both previews show the first twelve records. The workbook retains all source rows, raw clocks and references.
+[Berth Monitor](Public/Reports/Modern-Berth-16.pdf) highlights locations. Its 68 rows include 7 listed, 46 vacant labels, 13 quarantined, one duplicate and one unresolved link. These percentages describe records. Locations can repeat, so the figures cannot establish live occupancy or queue size. Both previews show the first twelve records. The workbook retains all source rows, raw clocks and references.
 
-Use Windows desktop Excel and PowerShell 7 in the authorized build environment. Start from the included Public-Home-03.xlsm. Run `./ModernDigital.ps1 -Version '09'` for a new copy and `./CheckModern.ps1 -Version '09'` to verify it with pdftotext installed. On another installation rebuild the operator and Home base first as their macro paths are local. Approved exports still use the pinned original. The table below records the visual direction for each sheet, including future charts where data allows.
+[Cargo Analysis](Public/Reports/Modern-Cargo-16.pdf) separates 56,340 metric tonnes of expected imports from 13,199.297 tonnes awaiting. Each share uses the visible listed tonnes in its own import list. Container counts never contribute to tonnes. Blank amounts stay blank.
+
+[Performance](Public/Reports/Modern-Performance-16.pdf) measures coverage. One of 31 December dates has a morning snapshot. None of the 56 required daily queue observations is verified. Missing observations cannot establish zero waiting, berth availability or a forecast.
+
+[Exceptions](Public/Reports/Modern-Exceptions-16.pdf) groups visible rows by treatment. The 82 records include 80 quarantined rows, one duplicate and one unresolved link. Evidence can overlap. Each source link matches the reference in Vessel Schedule. Clear schedule filters if the target is hidden. Draft notes do not record a formal decision.
+
+[Reports](Public/Reports/Modern-Reports-16.pdf) contains three landscape pages. Daily compares four source lists against 33 listed rows. Weekly highlights the 19 December snapshot separately from the unavailable 17:00 counts. Monthly compares gypsum, AGO and bulk wheat against 56,340 listed tonnes. The monthly title identifies the reporting period. The cargo figures describe 19 December only. Reports stay fixed when readers filter other sheets. Each page includes draft status, source references, image credits and navigation.
+
+Use Windows desktop Excel and PowerShell 7 in the authorized build environment. Start from the included Public-Home-03.xlsm. Run `./ModernDigital.ps1 -Version '17'` for a new copy and `./CheckModern.ps1 -Version '17'` to verify it with pdftotext installed. On another installation rebuild the operator and Home base first as their macro paths are local. Approved exports still use the pinned original. The table below records the visual direction for each sheet, including future charts where data allows.
 
 | Sheet | Purpose | Visual evidence | Photo subjects |
 |---|---|---|---|
