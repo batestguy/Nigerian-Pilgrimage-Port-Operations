@@ -1,0 +1,4 @@
+"SHIP","IMONUMBER","TERMINAL","EXPECTEDTIME(ETA)","LENGTH(M)","AGENT","CARGO","TONNAGE(IMPORT)"
+"TEST SHIP","0012345","Test","Sat, December 19, 2026 09:00 AM","90","Test","Test","12MT"
+"TEST SHIP","0012345","Test","Sat, December 19, 2026 09:00 AM","90","Test","Test","12MT"
+"TEST SHIP","0012345","Test","Sat, December 19, 2026 15:00 PM","90","Test","Test","12MT"

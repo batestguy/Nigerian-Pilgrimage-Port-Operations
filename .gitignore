@@ -1,0 +1,5 @@
+# Local portal responses can contain session fields.
+Public/Archive/**/*.html
+Public/Archive/*.html
+**/Archive/pending-*/
+~$*

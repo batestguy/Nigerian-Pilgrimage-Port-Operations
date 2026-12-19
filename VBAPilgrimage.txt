@@ -1,0 +1,251 @@
+# Project: Pilgrimage Flow Sentinel — a governed, trainable planning pipeline for Nigerian pilgrimage travel through air, sea, and Saudi gateways
+
+**Project type:** Planning and operations-intelligence pipeline (not a forecasting SaaS, not a dashboard demo).
+
+**One-line thesis:** pull the free, official Nigerian and Saudi travel datasets — Muslim and Christian pilgrimage alike — into one long-format, provenance-tracked table; learn updatable weights that translate national travel composition into airport- and port-level passenger load; then answer ten plain-language planning questions with **charts, tables, and words** that NAHCON, NCPC, FAAN, NPA, and Mawani can act on today.
+
+---
+
+## One correction before the stages
+
+Our earlier framing treated "Hajj arrivals at Jeddah Islamic Port" as the target. The data does not support that as a single number — every structured source splits sea arrivals by **mode** (sea/air/land), not by named port. Port-specific passenger totals exist (GASTAT Maritime Statistics: **413,800 passengers at Jeddah Islamic Port in 2025**, **1.1M national**, **174,500 cruise**), but they are not split by purpose.
+
+So the design becomes **two-level**: a daily national sea-arrival series from haj.gov.sa, multiplied by a **trainable Jeddah-share weight** calibrated against the port-level anchors (the 413.8k annual figure, Mawani monthly press releases, occasional port-specific Hajj news). That share is one of the updatable weights, not a fixed assumption.
+
+Three further realities shape the project:
+
+- **Nigerian sources are PDF-heavy.** NAHCON, NCPC, FAAN, and NPA publish annual reports, not APIs. The pipeline must be honest about a manual-ingest tier rather than pretend PDFs parse themselves.
+- **The Saudi "all travel" backbone is already decomposed by purpose** — religious **48.3%**, leisure **24.1%**, VFR **14.9%**, business **7.7%**, other **5.1%** of 29.3M inbound in 2025 — which is exactly the "entirety" the tool needs.
+- **Christian pilgrimage is a parallel flow, not a footnote.** NCPC publishes annual Christian pilgrimage figures (Israel, Rome, Jordan) and Israel's Central Bureau of Statistics carries Christian tourist and pilgrimage-purpose counts in open data. Both are carried as a first-class view and a first-class dataset, not mixed into the Saudi port target.
+
+---
+
+## Goals — the questions this pipeline exists to answer
+
+The tool is not a dashboard for its own sake. It exists to answer ten specific questions that a Nigerian pilgrimage planner or a Saudi port operations officer would otherwise answer by guesswork:
+
+1. **How many Nigerian pilgrims travel each year, and do we fill our quota?**
+2. **Which states send the most pilgrims, and which departure airports carry them?**
+3. **What is the peak day for pilgrim departures at each Nigerian airport?**
+4. **What is the peak day for sea arrivals at Jeddah Islamic Port?**
+5. **How much of Jeddah port's passenger traffic is actually pilgrimage, versus cruise and general travel?**
+6. **Does Umrah overlap with Hajj season and create a double peak?**
+7. **How many counters and lanes should airports open on the peak day?**
+8. **When should Zamzam water and return luggage be staged so they don't collide with returning pilgrims?**
+9. **What is the single biggest bottleneck in the Nigerian pilgrimage chain — quota, airlift, airport capacity, or Saudi port capacity?**
+10. **How many Nigerian Christians travel on pilgrimage each year, through which airports, and does that flow collide with the Muslim pilgrimage departure window?**
+
+Version 1 ships **Q4, Q3, Q3-alt (Christian departure), and Q9** — the Mawani peak-day forecast, the FAAN peak departure day, the NCPC departure window, and the bottleneck ranking that ties the views into a system rather than five dashboards. The rest follow from the same outputs.
+
+---
+
+## Output principle — charts, tables, and words
+
+Every answer is delivered in three forms, not one. This is a design rule, not a nice-to-have:
+
+- **A chart** where a trend or a peak exists — daily arrival curves, quota pacing lines, purpose-mix bars, bottleneck rankings.
+- **A table** where a planner needs to act on a row — airport-by-airport peak days, state-by-state quota fill, port-by-port capacity flags.
+- **Plain words** where the number needs interpretation — "Peak departure at Kano is 14 June, 2,300 pilgrims; open 12 counters and 4 security lanes; last year's peak was 1,900 and cleared in 3 hours." No jargon, no unexplained abbreviations.
+
+If a question can only be answered in one of the three forms, that is a signal the answer is not ready to publish. The review gate (Stage 5) checks for all three before approving a cycle.
+
+---
+
+## The data sources, locked
+
+| Tier | Source | Format | What it gives | Refresh |
+|---|---|---|---|---|
+| **Saudi, structured** | GASTAT API (`database.stats.gov.sa`, keyless, `DPV_HAJ_*` indicators) | JSON | Hajj/Umrah totals, mode split | Monthly |
+| **Saudi, structured** | haj.gov.sa Open Data (entry point × day, Umrah × month, stay duration) | HTML tables | Daily sea arrivals, mode share | Daily in window |
+| **Saudi, structured** | DataSaudi purpose shares | Aggregated indicators | Purpose mix | Monthly |
+| **Saudi, structured** | Riyadh Cargo / Mawani CSV mirror | CSV | Port capacity constraints | Monthly |
+| **Saudi, official** | GASTAT Maritime Statistics | Annual PDF | Jeddah 413.8k, national 1.1M, cruise 174.5k | Annual |
+| **Nigeria, structured** | NBS API, World Bank `ST.INT.ARVL`, NiMet | JSON/CSV | Population, CPI, climate, macro trend | Quarterly |
+| **Nigeria, manual** | NAHCON, FAAN, NPA annual reports | PDF | Quota, airlift, 8 departure airports, cargo | Annual |
+| **Nigeria, Christian** | NCPC annual reports | PDF | Christian pilgrimage totals, destinations, airlift | Annual |
+| **International, Christian** | Israel Central Bureau of Statistics open data | CSV/Excel | Christian tourists, pilgrimage-purpose counts | Annual |
+
+Every row carries `source`, `source_url`, `confidence` and a cycle ID. API = 0.95, HTML = 0.9, CSV = 0.85, PDF transcription = 0.6. Provenance is the audit trail; without it, no government reviewer will accept the number.
+
+---
+
+## The five views
+
+| View | Primary user | Target metric | Output |
+|---|---|---|---|
+| **NAHCON** | Muslim pilgrimage authority | Pilgrims airlifted per day, quota pacing by state | Departure-window peak, state quota fill |
+| **NCPC** | Christian pilgrimage authority | Christian pilgrims per year, departure airports, destination split | Annual totals, departure window, airport load |
+| **FAAN** | Airports authority | Passenger throughput at 8 departure airports | Peak-day forecast, counter/lane recommendation |
+| **NPA** | Seaports authority | Cargo + Zamzam + return-luggage flow | Luggage/cargo staging calendar |
+| **Mawani** | Jeddah Islamic Port | Sea arrivals, port passenger universe | Arrival peak, purpose-mix share, capacity pressure |
+
+One pipeline, five outputs. A view selector swaps the KPI set and the feature weighting; the underlying data and weights stay shared, so the model learns cross-view dependencies — for example, FAAN departure peaks inform Mawani arrival peaks with a lag, and NCPC and NAHCON departure windows can be compared for airport collision.
+
+---
+
+## Stage 1 — Ingestion and data contract
+
+**Name:** ingest — source-aware ingestion with a declared schema.
+
+**Sources:** GASTAT API, haj.gov.sa Open Data, DataSaudi, Riyadh Cargo CSV, NBS/World Bank/NiMet, NCPC and Israeli CBS for Christian pilgrimage, plus the manual-ingest template for NAHCON/NCPC/FAAN/NPA PDFs.
+
+**Goal:** one command fetches the latest available data per source, detects whether a genuinely new release exists, and validates it against a schema before anything downstream sees it. If a source changes shape or a field disappears, the pipeline fails loudly and stops.
+
+**What it does, in phases:**
+
+- A thin wrapper per source so the rest of the pipeline never talks to an API or a scraped page directly — swap-ability.
+- A declared contract per source: required columns, allowed categories, numeric coercion, null policy.
+- A freshness check per source: compare the newest release date to a stored state file; exit cleanly with "no new release" if unchanged.
+- Validation gates: missing admin codes, date gaps, non-monotonic dates, duplicate keys.
+- Tests with recorded fixtures so CI runs without hitting any live endpoint.
+
+**Free-tier alternatives to consider:** httpx with manual retry if you want full control over the GASTAT calls; pandera instead of Pydantic for dataframe-level contracts; vcrpy for recorded fixtures.
+
+---
+
+## Stage 2 — Versioned storage and lineage
+
+**Name:** store — bronze/silver layering with exact snapshot provenance.
+
+**Goal:** every forecast you ever publish is traceable to a specific source release and a specific retrieval timestamp. When a planner asks "which data produced this number?", you answer in one query.
+
+**What it does, in phases:**
+
+- Raw payloads (bronze) as immutable files named by source, release date, and hash.
+- Validated, deduplicated tables (silver) in one long format: `date · view · region · metric · value · source · source_url · confidence · cycle_id · ingested_at`.
+- Long format, not wide, because the five views have different frequencies and the weight trainer needs exactly one code path.
+- A lineage record per run: source versions, retrieval timestamp, row counts, schema hash, code commit.
+- A reproducible pipeline stage so the whole thing rebuilds from a clean checkout.
+
+**Free-tier alternatives to consider:** lakeFS for Git-like branches over object storage; Delta Lake open source for time travel; plain git-lfs if you want to avoid DVC entirely.
+
+---
+
+## Stage 3 — Feature baseline and the gold layer
+
+**Name:** baseline — define "normal" before you can detect "abnormal".
+
+**Goal:** produce a reference distribution and a calibrated threshold per view (NAHCON, NCPC, FAAN, NPA, Mawani), so drift detection is a defined test rather than a vague feeling. This is the stage most planning tools skip, and it is what makes the next stage credible.
+
+**What it does, in phases:**
+
+- Build gold features per view, per period: daily sea arrivals by mode, airport throughput, state quota pacing, Christian pilgrimage annual totals, purpose-mix shares, lagged features.
+- Select a reference window per view and persist it as a versioned reference dataset.
+- Calibrate thresholds from historical variation, not a guess — what magnitude of change would have flagged a real operational event, and what would have been noise.
+- Write the threshold policy down in the repo. This document is what a reviewer reads to judge your judgment.
+
+**Free-tier alternatives to consider:** Evidently OSS for the reference/current dataset abstraction; scipy statistical tests if you want to implement drift tests yourself and explain them in the README.
+
+---
+
+## Stage 4 — Trainable weights and the registry
+
+**Name:** train — a deliberately simple, fully traceable weight-update lifecycle.
+
+**Goal:** weights that translate national travel composition into airport- and port-level passenger load, with a registry where every version carries its data snapshot, code commit, and training cycle. A simple model with perfect lineage beats a fancy one with none.
+
+**What it does, in phases:**
+
+- Train an online linear model (SGD, confidence-weighted) whose weights are the learnable mapping from purpose shares and lagged arrivals to view-level load. Four weights matter most: the Jeddah share of national sea arrivals, the religious share of port passengers, the airport share of national airlift, and the NCPC share of total Christian pilgrimage departures.
+- Log the cycle ID, data snapshot, metrics, and environment per training run.
+- Register each weight version with a stage/alias (candidate, production). Train at least three versions across different seasons so the registry is not a single-entry demo.
+- Add a rollback procedure: "promote previous version" must be one command, documented.
+- A drift guard: if any weight moves more than a set threshold in one cycle, the cycle is flagged for human review before the weight is accepted.
+
+**Free-tier alternatives to consider:** MLflow with DagsHub hosted server; Weights & Biases free personal tier; ZenML free tier as a pipeline layer.
+
+---
+
+## Stage 5 — Review gate and exception path
+
+**Name:** review — the stage that makes this an operations tool rather than a generic forecast.
+
+**Goal:** when a new cycle moves a view outside threshold, generate a plain-language summary and route it to the named view owner before any number is published. The owner's decision — approve, approve-with-note, or reject — is recorded as an audit event, not silently overwritten.
+
+**What it does, in phases:**
+
+- Map each cycle's output to a human-readable summary: which view, which metric, how far outside the baseline, what the last confirmed value was.
+- **Check that the answer is delivered as a chart, a table, and plain words** before it can be approved.
+- Implement the gate: PENDING_REVIEW → APPROVED / REJECTED, with reviewer ID, timestamp, and free-text rationale.
+- Log every transition in an append-only audit file.
+- Exception path: if a source is stale for two consecutive cycles, the cycle is blocked from publishing until the source is restored or the owner overrides with a logged justification. The published number carries a "degraded — source X stale since [date]" stamp.
+- Deliberately perturb one snapshot to trigger the gate and document that walkthrough with screenshots. This is the single most valuable page in the repo.
+
+**Free-tier alternatives to consider:** Prometheus + Grafana (both open source; Grafana Cloud has a free tier) if you want the classic observability stack; ntfy or a Slack/Discord webhook for zero-cost alerting.
+
+---
+
+## Stage 6 — Serving and handover
+
+**Name:** serve — an interface a non-technical planner can actually use.
+
+**Goal:** five views (NAHCON, NCPC, FAAN, NPA, Mawani), each showing the current forecast, the pending review queue, and the provenance behind every input — with the answer presented as a chart, a table, and a sentence. Alongside it, a one-page runbook written for someone with no analytics background.
+
+**What it does, in phases:**
+
+- A view selector that swaps the KPI set and the feature weighting; the underlying data and weights stay shared, so the model learns cross-view dependencies.
+- Every answer rendered three ways: **chart** (trend or peak), **table** (actionable rows), **words** (one-paragraph interpretation). A Christian pilgrimage answer might read: "NCPC airlifted 6,200 pilgrims in 2025, peaking at Lagos on 8 November; this does not collide with the NAHCON departure window, but overlaps FAAN's security-lane peak on 6–7 November."
+- A PDF report per view with the provenance appendix — source URLs and confidence per input, weight version, cycle ID.
+- An archive copy of the rows and weights used, so the published number is reproducible.
+- A one-page runbook: what the tool does, what a peak-day alert means, who to escalate to, where to look when something is wrong.
+- An Excel export of the latest state-level summary, because the last mile of Nigerian government reporting is still Excel.
+
+**Free-tier alternatives to consider:** Streamlit Community Cloud for a dashboard instead of a workbook; Render or Fly.io free tier if you want a hosted interface; Hugging Face Spaces for a public demo.
+
+---
+
+## Stage 7 — Automation and CI/CD
+
+**Name:** automate — make it run without you.
+
+**Goal:** tests run on every change; a scheduled job checks for new source releases and runs the pipeline when one appears; every run produces an artifact and a log entry.
+
+**What it does, in phases:**
+
+- CI workflow: lint, type-check, tests with mocked responses.
+- Scheduled workflow: monthly check for GASTAT / DataSaudi / NBS releases; annual check for NCPC, Israeli CBS, NAHCON, FAAN, NPA reports; daily check during the Hajj and Christian pilgrimage windows for haj.gov.sa and airlift updates.
+- On new release: ingest → validate → store → train → forecast → review → publish.
+- Publish artifacts (forecast report, lineage record) and surface failures as notifications.
+- Document the GitHub Actions 60-day inactivity caveat in the README so the automation is honest about its limits.
+
+**Free-tier alternatives to consider:** Prefect Hobby if you want a real orchestrator with retries and per-run observability; cron on a free VM for the simplest possible thing.
+
+---
+
+## Stage 8 — Evidence and publication
+
+**Name:** publish — turn the repo into a claim a planner can verify.
+
+**Goal:** a stranger clones the repo, sets the free API keys (none required for GASTAT, haj.gov.sa, DataSaudi, NBS, World Bank, Israeli CBS), runs one command, and sees the pipeline execute and a forecast report appear in under 30 minutes. That is the definition of done.
+
+**What it does, in phases:**
+
+- Write the README in this order: what it does → the ten questions it answers → architecture diagram → quickstart → the walkthrough → design decisions and trade-offs → limitations.
+- Include the "why Nigerian PDFs are a manual-ingest tier, not an automated scrape" note — the judgment signal, not the tool name.
+- Add a "reuse in another country" section: which parameter or config file another pilgrimage authority would change (e.g. Indonesia's Hajj authority, Pakistan's Ministry of Religious Affairs, a Christian pilgrimage board in another country).
+- Tag a release; archive a DOI if you want the "digital public good" signal.
+- Record a 3-minute screen walkthrough for reviewers who will not clone anything.
+
+---
+
+## The scope fence
+
+**Not a forecasting SaaS.** A governed, provenance-tracked planning pipeline is the deliverable.
+
+**Not a real-time system.** Official pilgrimage data arrives in annual, quarterly, and daily-release cadences; a scheduled release-check is correct.
+
+**Not a port-specific Hajj dataset.** No public source splits Jeddah Islamic Port's 413.8k passengers by purpose. The model learns the port share as a weight, calibrated against anchors, and states that uncertainty openly.
+
+**Not an all-religions forecast.** Muslim and Christian pilgrimage are modelled as parallel views with shared airport capacity features; other religious travel is out of scope.
+
+**Not a production SLA system.** A reference implementation with a documented handover, named view owners, and a reproducible published number.
+
+**Not VBA-only.** The workbook is the operator interface; the pipeline is language-agnostic and documented.
+
+---
+
+## The claim this project earns
+
+Narrow and verifiable: *"I built a provenance-tracked, trainable planning pipeline that turns free Saudi and Nigerian travel statistics — Muslim and Christian pilgrimage alike — into peak-day forecasts for five stakeholder views (NAHCON, NCPC, FAAN, NPA, Mawani), answering ten specific planning questions in charts, tables, and plain words, with auditable weight updates, a human review gate, and a runbook a planner can use without an analyst."*
+
+That sentence maps to the data-governance, reproducibility, model-monitoring, and stakeholder-handover lines in real planning and MLOps postings — and every input it uses is free, public, and traceable to a URL.
