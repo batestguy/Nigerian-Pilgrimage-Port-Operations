@@ -1,4 +1,4 @@
-param([string][ValidatePattern('^\d{2}$')]$Version='04')
+param([string][ValidatePattern('^\d{2}$')]$Version='08')
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $dir="$pwd\Public\Reports"
@@ -172,6 +172,7 @@ try{
     foreach($a in 'A17:H17','A18:H18'){Paint $a $paper}
     . ./ExecutivePreview.ps1
    }
+   {$_ -in 3,4} { . ./SchedulePreview.ps1 }
    6 {
     Paint 'A5:H5' $orange
     Paint 'A12:H12' $paper

@@ -1,4 +1,4 @@
-param([string]$Version='04')
+param([string]$Version='08')
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $x=New-Object -ComObject Excel.Application
@@ -54,6 +54,23 @@ try{
  $null=$schedule.ListObjects.Item(1).Range.AutoFilter(5,'Listed row')
  $x.CalculateFull()
  if($schedule.Range('A5').Text -ne '33 visible'){throw 'Schedule filter'}
+ if([int]$Version -ge 5){
+  if($schedule.Range('G4').Text -notmatch '23 +\(69.7%\)' -or $schedule.Range('H4').Text -notmatch '33 +\(100.0%\)'){throw 'Schedule shares'}
+  $null=$schedule.ListObjects.Item(1).Range.AutoFilter(1,'No such list')
+  $x.CalculateFull()
+  if($schedule.Range('A5').Text -ne 'No matches' -or $schedule.Range('H4').Text -match '#|%'){throw 'Empty schedule'}
+ }
+ if([int]$Version -ge 7){
+  $berth=$b.Sheets.Item('Berth Monitor')
+  if($berth.Range('A5').Text -ne '68 visible' -or $berth.Range('C4').Text -notmatch '46 +\(67\.6%\)'){throw 'Berth totals'}
+  $table=$berth.ListObjects.Item(1).Range
+  $null=$table.AutoFilter(4,'Road')
+  $x.CalculateFull()
+  if($berth.Range('A4').Text -notmatch '1 +\(25\.0%\)' -or $berth.Range('E4').Text -notmatch '3 +\(75\.0%\)'){throw 'Road filter'}
+  $null=$table.AutoFilter(5,'Vacant label')
+  $x.CalculateFull()
+  if($berth.Range('A5').Text -ne 'No matches' -or $berth.Range('C4').Text -match '#|%'){throw 'Empty berth selection'}
+ }
  $b.Close($false)
  $preview=pdftotext -layout "Public/Reports/Modern-Home-$Version.pdf" - | Out-String
  foreach($label in '9.1%','3.0%','18.2%','69.7%'){if(!$preview.Contains($label)){throw "Missing printed share $label"}}
