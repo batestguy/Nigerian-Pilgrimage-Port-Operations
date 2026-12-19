@@ -1,6 +1,6 @@
 # Eight-stage implementation and acceptance guide
 
-This guide specifies the eight stages and records the Stage 1 and 2 pilots. Use the [master plan](MASTER_PLAN.md) for measures, the [research register](RESEARCH.md) for evidence and [project context](PROJECT_CONTEXT.md#19-december-2026--stage-1-pilot) for the checks and reproduction steps. Defaults below are pilot choices subject to documented review.
+This guide specifies the eight stages and records the Stage 1 through 3 pilots. Use the [master plan](MASTER_PLAN.md) for measures, the [research register](RESEARCH.md) for evidence and [project context](PROJECT_CONTEXT.md#19-december-2026--stage-1-pilot) for the checks and reproduction steps. Defaults below are pilot choices subject to documented review.
 
 ## Stage 1 — Acquire and validate
 
@@ -47,6 +47,8 @@ Build separate Power Query outputs for latest status, completed visits, daily ob
 For the pilot, use the last complete capture by 17:00 WAT each day and display its actual retrieval time. Mark missing days as unavailable. Use Monday–Sunday weeks and calendar months. Keep status snapshots separate from period totals. Record any cutoff change in Settings.
 
 **Pass when** manual calculations match workbook counts and intervals, incomplete cases have visible exclusions and weekly totals count each completed visit only once.
+
+**19 December 2026 pilot.** [December reconciliation and checks](README.md) cover the saved Excel outputs. The fixed capture supports one observed day. Only test visits have verified intervals. Multiple captures per day and recurring selection remain future work.
 
 ## Stage 4 — Compare forecasts and scenarios
 

@@ -2,7 +2,7 @@
 
 **Handover date • 19 December 2026**
 
-Stages 1 and 2 have working Excel pilots for one Apapa capture. The next build is Stage 3. No operational report or public vessel visit is approved.
+Stages 1 through 3 have working Excel pilots for one Apapa capture. The next build is Stage 4. No operational report or public vessel visit is approved.
 
 ## Reading order
 
@@ -24,12 +24,14 @@ Open the [public register](Public/Archive/Public-Apapa-20261219T074931Z/Register
 
 - Stage 1 imported the four lists. The dated evidence below describes that snapshot.
 - Stage 2 preserved the inputs and rebuilt the observations from archived copies. Replaying both captures left the registers unchanged. All 161 public references reconciled. The two synthetic visits have distinct IDs. The one public candidate remains unresolved.
-- Next, build Stage 3 in separate workbooks. Start with snapshot counts and visible exclusions. Check synthetic intervals by hand. Withhold public visit durations and weekly throughput until visits and clocks are verified. Never count a vacancy as a ship or a missing day as zero.
+- Stage 3 passed the [December workbook checks](README.md). The 161 public rows reconcile to 33 listed rows after exclusions. Two synthetic visits have a median turnaround of 27 hours. Public visit measures are withheld. Run ./CheckMeasures.ps1 on the saved workbooks.
 - Before adding another public capture, verify source exports, event definitions, time conventions and per-session metadata. The current builder is restricted to the December pilot.
+
+- Stage 4 is next. With only one capture, keep public predictions unavailable. Test the 56-day rule and rolling comparison on clearly marked synthetic history before considering any public forecast.
 
 **Suggested restart prompt**
 
-> Read PROJECT_CONTEXT.md, STAGE2.md and the Stage 3 measurement rules. Run CheckArchive.ps1 and continue with Stage 3. Preserve the archives, original brief and repository guidelines. Keep public observations separate from synthetic tests.
+> Read README.md, PROJECT_CONTEXT.md and the Stage 4 implementation rules. Run CheckMeasures.ps1 and start with the 56-day coverage check. Preserve the archives, original brief and repository guidelines. Keep public observations separate from synthetic tests.
 
 ## 19 December 2026 • Stage 1 pilot
 
