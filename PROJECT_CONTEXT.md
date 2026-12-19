@@ -2,7 +2,7 @@
 
 **Handover date • 19 December 2026**
 
-Stages 1 through 3 have working Excel pilots for one Apapa capture. The next build is Stage 4. No operational report or public vessel visit is approved.
+Stages 1 through 5 cover one Apapa capture and separate synthetic examples. No operational report or public vessel visit is approved.
 
 ## Reading order
 
@@ -27,11 +27,23 @@ Open the [public register](Public/Archive/Public-Apapa-20261219T074931Z/Register
 - Stage 3 passed the [December workbook checks](README.md). The 161 public rows reconcile to 33 listed rows after exclusions. Two synthetic visits have a median turnaround of 27 hours. Public visit measures are withheld. Run ./CheckMeasures.ps1 on the saved workbooks.
 - Before adding another public capture, verify source exports, event definitions, time conventions and per-session metadata. The current builder is restricted to the December pilot.
 
-- Stage 4 is next. With only one capture, keep public predictions unavailable. Test the 56-day rule and rolling comparison on clearly marked synthetic history before considering any public forecast.
+- Stage 4 passed the fixed 56-day window, rolling comparison and isolated scenario checks. Public predictions remain withheld. See README.md for limitations.
+
+- Stage 5 adds a local review workflow for fixed workbook versions. See README.md for scope, decisions and recovery. Synthetic tests use temporary copies only.
+
+## Stage 6 handoff
+
+The 19 December handoff checks passed for both queue workbooks and the temporary review tests. Run `./Forecast.ps1 -Check` and `./CheckReview.ps1` from the project root with Excel closed. Keep December.xlsx and Queue-v1.xlsx in each mode unchanged. Stage 5 verifies their exact contents. Build the reporting interface in separate files.
+
+Start with Home and Executive Summary, then connect Vessel Schedule, Berth Monitor, Cargo Analysis, Performance, Exceptions and Reports. Follow the [worksheet plan](MASTER_PLAN.md) and [Stage 6 acceptance checks](IMPLEMENTATION.md#stage-6--build-reports-and-operator-workflow).
+
+- Reconcile the public view to 161 source rows and 33 listed rows. Keep the 46 vacancies separate. Only 19 December has a capture. Missing days, queue estimates and public visit durations remain unavailable.
+- Keep the synthetic examples separate and label every sample sheet and printed page. Use the two test visits and their 27-hour median to verify the monthly report.
+- Test keyboard navigation, filters, source tracing and daily, weekly and monthly print layouts. Check the run identifier, decision and exclusions before export. An old capture cannot support a current briefing. No public release is authorized.
 
 **Suggested restart prompt**
 
-> Read README.md, PROJECT_CONTEXT.md and the Stage 4 implementation rules. Run CheckMeasures.ps1 and start with the 56-day coverage check. Preserve the archives, original brief and repository guidelines. Keep public observations separate from synthetic tests.
+> Read README.md, PROJECT_CONTEXT.md and the Stage 6 implementation rules. Run ./CheckReview.ps1 before continuing. Preserve the archives, original brief and repository guidelines. Keep public observations separate from synthetic tests.
 
 ## 19 December 2026 • Stage 1 pilot
 

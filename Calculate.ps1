@@ -11,6 +11,9 @@ try{
   $out="$pwd\$mode\Reports\December.xlsx"
   if(Test-Path $out){Write-Output "Existing $out skipped";continue}
   $null=New-Item -ItemType Directory -Force "$pwd\$mode\Reports"
+  $hold="$pwd\$mode\Reports\Refresh.failed"
+  if(Test-Path $hold){throw "Review prior failed refresh before retrying $mode"}
+  Set-Content -LiteralPath $hold -Value "Incomplete build started $([datetimeoffset]::UtcNow.ToString('o'))"
   $book=$x.Workbooks.Add(-4167)
   $summary=$book.Sheets.Item(1)
   $summary.Name='Summary'
@@ -34,7 +37,7 @@ try{
    $qt.CommandType=2
    $qt.CommandText="SELECT * FROM [$name]"
    $qt.BackgroundQuery=$false
-   $null=$qt.Refresh($false)
+   if(!$qt.Refresh($false)){throw "Failed query $mode $name"}
    $t.TableStyle='TableStyleMedium2'
    $null=$t.Range.Columns.AutoFit()
    $s.Range('A1').Value2=$banner
@@ -56,5 +59,6 @@ try{
   $summary.Activate()
   $book.SaveAs($out,51)
   $book.Close($false)
+  Remove-Item -LiteralPath $hold
  }
 }finally{$x.Quit()}

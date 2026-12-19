@@ -3,3 +3,4 @@ Public/Archive/**/*.html
 Public/Archive/*.html
 **/Archive/pending-*/
 ~$*
+/Reviews/
