@@ -3,7 +3,8 @@ param(
  [ValidateSet('Inspect','Submit','Decide','History')][string]$Action='Inspect',
  [guid]$Run,
  [ValidateSet('Approved','Approved with note','Rejected')][string]$Decision,
- [string]$Reason
+ [string]$Reason,
+ [IO.FileStream]$OperationLock
 )
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
@@ -46,6 +47,11 @@ function Get-PilotStatus {
  [pscustomobject]@{Mode=$Mode;Scope='Apapa December 2026 fixed draft v1';CaptureAgeHours=$age;SourcePublicationAge='Unknown';WaitThreshold='Disabled';Warnings=$flags;Hold=$hold;Hashes=$expected}
 }
 if($Action -eq 'Inspect'){Get-PilotStatus;return}
+if($Action -in 'Submit','Decide' -and (Test-Path "$PSScriptRoot\Operator.ps1")){
+ if(!$OperationLock -or !$OperationLock.CanWrite -or $OperationLock.Name -ne "$PSScriptRoot\Operations\Operator.lock"){
+  throw 'Use Operator.ps1 for Stage 7 submissions and decisions.'
+ }
+}
 if($Action -eq 'History' -and !(Test-Path $root)){return}
 $null=New-Item -ItemType Directory -Force -Path $root
 $acl=Get-Acl $root
@@ -91,5 +97,8 @@ if($status -like 'Approved*'){
 $record=[pscustomobject]@{Run="$Run";Mode=$Mode;Status=$status;Reviewer=$identity.Name;UTC=[datetimeoffset]::UtcNow.ToString('o');Reason=$Reason;Validation=$info}
 $file=if($Action -eq 'Submit'){'Pending.json'}else{'Decision.json'}
 $record | ConvertTo-Json -Depth 5 | Set-Content "$stage\$file"
+if($OperationLock -and $Action -eq 'Submit'){
+ [IO.File]::Copy("$PSScriptRoot\Operations\$Mode\Validated.json","$stage\Proof.txt")
+}
 [IO.Directory]::Move($stage,$target)
 $record

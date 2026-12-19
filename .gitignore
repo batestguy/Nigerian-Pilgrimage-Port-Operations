@@ -4,3 +4,4 @@ Public/Archive/*.html
 **/Archive/pending-*/
 ~$*
 /Reviews/
+/Operations/

@@ -2,7 +2,7 @@
 
 **Handover date • 19 December 2026**
 
-Stages 1 through 5 cover one Apapa capture and separate synthetic examples. No operational report or public vessel visit is approved.
+Stages 1 through 7 cover one Apapa capture and separate synthetic examples. No operational report or public vessel visit is approved.
 
 ## Reading order
 
@@ -31,7 +31,17 @@ Open the [public register](Public/Archive/Public-Apapa-20261219T074931Z/Register
 
 - Stage 5 adds a local review workflow for fixed workbook versions. See README.md for scope, decisions and recovery. Synthetic tests use temporary copies only.
 
-## Stage 6 handoff
+## Stage 8 handoff
+
+Start with the [Stage 7 operator instructions](README.md#stage-7-operator-controls). Both Excel operator copies passed mode and summary macro checks. All six queries replayed for both modes. The disposable sample test verified approval, export and preservation under failure. The complete interactive button sequence and the timed new-operator trial remain for Stage 8. Keep the fixed December pilot separate from any new capture.
+
+## Stage 7 baseline
+
+Open the [Stage 6 operator desk](README.md#stage-6-operator-desk). Both eight-sheet workbooks passed the filter, totals, empty selection and source reference checks. Both three-page draft PDFs were inspected. Review decisions, refresh and export remain separate from the macro-free workbook. The report text is fixed to the December pilot.
+
+The Stage 7 controls use separate macro-enabled copies. Keep the Stage 6 dashboards unchanged for validation and export.
+
+## Stage 6 baseline
 
 The 19 December handoff checks passed for both queue workbooks and the temporary review tests. Run `./Forecast.ps1 -Check` and `./CheckReview.ps1` from the project root with Excel closed. Keep December.xlsx and Queue-v1.xlsx in each mode unchanged. Stage 5 verifies their exact contents. Build the reporting interface in separate files.
 
@@ -43,7 +53,7 @@ Start with Home and Executive Summary, then connect Vessel Schedule, Berth Monit
 
 **Suggested restart prompt**
 
-> Read README.md, PROJECT_CONTEXT.md and the Stage 6 implementation rules. Run ./CheckReview.ps1 before continuing. Preserve the archives, original brief and repository guidelines. Keep public observations separate from synthetic tests.
+> Read README.md, PROJECT_CONTEXT.md and the Stage 8 implementation rules. Run ./CheckReview.ps1, ./CheckDashboard.ps1 and ./CheckOperator.ps1 before continuing. Preserve the archives, original brief and repository guidelines. Keep public observations separate from synthetic tests.
 
 ## 19 December 2026 • Stage 1 pilot
 
