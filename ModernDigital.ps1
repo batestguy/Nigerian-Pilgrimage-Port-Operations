@@ -1,4 +1,4 @@
-param([ValidatePattern('^\d{2}$')]$Version='03')
+param([string][ValidatePattern('^\d{2}$')]$Version='04')
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $dir="$pwd\Public\Reports"
@@ -170,7 +170,7 @@ try{
     Paint 'A12:G12' $cyan
     foreach($a in 'A14:H14','A20:C20','E20:H20'){Paint $a $violet $white}
     foreach($a in 'A17:H17','A18:H18'){Paint $a $paper}
-    $s.Range('A15:H15').ShrinkToFit=$true
+    . ./ExecutivePreview.ps1
    }
    6 {
     Paint 'A5:H5' $orange
@@ -213,6 +213,7 @@ try{
  $s.PageSetup.FooterMargin=5
  $b.Sheets.Item('Home').Activate()
  $x.CalculateFull()
+ $b.Sheets.Item("Executive Summary").ExportAsFixedFormat(0,"$dir\Modern-Executive-$Version.pdf")
  $b.SaveAs("$dir\$name",52)
  $s.ExportAsFixedFormat(0,"$dir\Modern-Reports-$Version.pdf")
  $b.Sheets.Item('Home').ExportAsFixedFormat(0,"$dir\Modern-Home-$Version.pdf")

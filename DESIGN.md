@@ -4,7 +4,7 @@ Use Modern Digital throughout the public workbook. Deep purple #23144C anchors t
 
 ## Worksheet plan
 
-The [public design workbook](Public/Reports/Public-Modern-03.xlsm) keeps the selected Home layout and uses a distinct pair of embedded photographs for each of the eight tabs. Reports repeats its pair across the three printed pages. The images illustrate maritime work. Only the two photographs on Home represent Apapa. No operational figure comes from a photograph.
+The [public design workbook](Public/Reports/Public-Modern-04.xlsm) keeps the selected Home layout and uses a distinct pair of embedded photographs for each of the eight tabs. Reports repeats its pair across the three printed pages. The images illustrate maritime work. Only the two photographs on Home represent Apapa. No operational figure comes from a photograph.
 
 The Home chart takes the four listed counts from Executive Summary C8:C11. The linked labels in hidden Home cells N1:N4 divide each count by Home E7 and round to one decimal place. Local filters do not change the denominator. The 161 original rows include 46 vacant labels, 80 held rows, one duplicate and one unresolved link outside this denominator.
 
@@ -15,7 +15,9 @@ The Home chart takes the four listed counts from Executive Summary C8:C11. The l
 | Berthed | 6 | 18.2% |
 | Departed | 23 | 69.7% |
 
-Use Windows desktop Excel and PowerShell 7 in the authorized build environment. Start from the included Public-Home-03.xlsm. Run `./ModernDigital.ps1 -Version 04` for a new copy and `./CheckModern.ps1 -Version 04` to verify it with pdftotext installed. On another installation rebuild the operator and Home base first as their macro paths are local. Approved exports still use the pinned original. The table below records the visual direction for each sheet, including future charts where data allows.
+The [Executive Summary](Public/Reports/Modern-Executive-04.pdf) follows its own list filter. Its four figures show source rows, listed rows, excluded rows and the share listed. The left bars divide by all visible source rows (161 initially). The right bars divide by excluded rows (128 initially). Held rows therefore account for 49.7% of the source and 62.5% of exclusions. The table divides each list's listed count by its own source count. A dash marks an undefined percentage.
+
+Use Windows desktop Excel and PowerShell 7 in the authorized build environment. Start from the included Public-Home-03.xlsm. Run `./ModernDigital.ps1 -Version '05'` for a new copy and `./CheckModern.ps1 -Version '05'` to verify it with pdftotext installed. On another installation rebuild the operator and Home base first as their macro paths are local. Approved exports still use the pinned original. The table below records the visual direction for each sheet, including future charts where data allows.
 
 | Sheet | Purpose | Visual evidence | Photo subjects |
 |---|---|---|---|

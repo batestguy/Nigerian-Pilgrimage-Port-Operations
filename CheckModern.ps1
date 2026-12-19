@@ -1,4 +1,4 @@
-param([string]$Version='03')
+param([string]$Version='04')
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $x=New-Object -ComObject Excel.Application
@@ -40,10 +40,16 @@ try{
   if($series.Points($i).Format.Fill.ForeColor.RGB -ne @(0xEB6325,0x0095FF,0x8525F7,0xFF3B6C)[$i-1]){throw 'Colour'}
  }
  $summary=$b.Sheets.Item('Executive Summary')
+ if([int]$Version -ge 4 -and ($summary.Range('D15').Text -ne '33 (20.5%)' -or $summary.Range('H15').Text -ne '80 (62.5%)')){throw 'Executive Summary shares'}
  $null=$summary.ListObjects.Item(1).Range.AutoFilter(1,'Expected')
  $x.CalculateFull()
  if($summary.Range('C12').Value2 -ne 3 -or $desk.Range('E7').Value2 -ne 33){throw 'Filtered totals'}
  if($series.Points(4).DataLabel.Text -notmatch '69\.7%'){throw 'Chart denominator changed'}
+ if([int]$Version -ge 4){
+  if($summary.Range('D15').Text -ne '3 (27.3%)' -or $summary.Range('H15').Text -ne '8 (100.0%)'){throw 'Filtered summary shares'}
+  $executive=pdftotext -layout "Public/Reports/Modern-Executive-$Version.pdf" - | Out-String
+  foreach($share in '20.5%','49.7%','62.5%','35.9%'){if(!$executive.Contains($share)){throw "Missing executive share $share"}}
+ }
  $schedule=$b.Sheets.Item('Vessel Schedule')
  $null=$schedule.ListObjects.Item(1).Range.AutoFilter(5,'Listed row')
  $x.CalculateFull()

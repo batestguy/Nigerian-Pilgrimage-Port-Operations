@@ -33,7 +33,13 @@ Open the [public register](Public/Archive/Public-Apapa-20261219T074931Z/Register
 
 ## Visual review before Stage 8
 
-The owner selected Modern Digital and retained the Home layout and Apapa photographs. Start with [Public Modern 03](Public/Reports/Public-Modern-03.xlsm) and [design notes](DESIGN.md). Each of the seven remaining tabs has its own photo pair. The chart percentages use all 33 listed rows. Keep this edition separate from the pinned approved export template until release validation.
+The owner selected Modern Digital and retained the Home layout and Apapa photographs. Start with [Public Modern 04](Public/Reports/Public-Modern-04.xlsm) and [design notes](DESIGN.md). Each of the seven remaining tabs has its own photo pair. The chart percentages use all 33 listed rows. Keep this edition separate from the pinned approved export template until release validation.
+
+The owner accepted the [Executive Summary layout](Public/Reports/Modern-Executive-04.pdf) in version 04. Next, review Vessel Schedule with the owner, then continue through the remaining tabs before Stage 8. Keep Home and Executive Summary as the visual reference. Design acceptance leaves the snapshot in draft.
+
+The full summary shows 33 of 161 rows listed (20.5%). Filtering to Expected gives 3 of 11 (27.3%) and 8 held out of 8 exclusions. Home retains all 33 listed rows. Run ./CheckModern.ps1 -Version '04' to check the saved workbook and previews.
+
+Version 04 passed the workbook and printed preview checks, public and sample count checks, synthetic review, dashboard filters and the disposable operator approval, export and recovery test. The live operator trial remains pending.
 
 ## Stage 8 handoff
 
