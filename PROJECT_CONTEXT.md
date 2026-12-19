@@ -31,6 +31,10 @@ Open the [public register](Public/Archive/Public-Apapa-20261219T074931Z/Register
 
 - Stage 5 adds a local review workflow for fixed workbook versions. See README.md for scope, decisions and recovery. Synthetic tests use temporary copies only.
 
+## Visual review before Stage 8
+
+The owner selected Modern Digital and retained the Home layout and Apapa photographs. Start with [Public Modern 03](Public/Reports/Public-Modern-03.xlsm) and [design notes](DESIGN.md). Each of the seven remaining tabs has its own photo pair. The chart percentages use all 33 listed rows. Keep this edition separate from the pinned approved export template until release validation.
+
 ## Stage 8 handoff
 
 Start with the [Stage 7 operator instructions](README.md#stage-7-operator-controls). Both Excel operator copies passed mode and summary macro checks. All six queries replayed for both modes. The disposable sample test verified approval, export and preservation under failure. The complete interactive button sequence and the timed new-operator trial remain for Stage 8. Keep the fixed December pilot separate from any new capture.

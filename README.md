@@ -2,6 +2,12 @@
 
 An Excel pilot for reviewing a Nigerian Ports Authority shipping snapshot from Apapa. The project covers import through Stage 7 operator controls. The original pilgrimage proposal is retained as project history.
 
+## Stage 7B • Modern Digital public dashboard
+
+Open the [public workbook](Public/Reports/Public-Modern-03.xlsm), [Home preview](Public/Reports/Modern-Home-03.pdf) or [three report previews](Public/Reports/Modern-Reports-03.pdf). The Home chart shows counts and percentages of the 33 listed rows. It stays on the full snapshot when another sheet is filtered. Select the photo credits link beneath the Home photographs for sources and licences.
+
+The [design notes](DESIGN.md) cover calculations, image use and reproduction. This is the visual review edition. The approved export process still uses the original fixed reporting files.
+
 ## Stage 7 operator controls
 
 Start with the [synthetic operator workbook](Sample/Reports/Sample-Operator-v1.xlsm). The [public operator workbook](Public/Reports/Public-Operator-v1.xlsm) is a separate historical snapshot. Both open with saved results. Follow local macro policy. Keep macros disabled unless the workbook and accompanying scripts are authorized. No global security change is needed.
