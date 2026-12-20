@@ -58,3 +58,13 @@ Images from Wikimedia Commons are cropped for the workbook and video. The title 
 - [Vessel safety exam in Cape May](https://commons.wikimedia.org/wiki/File:Richard_Weiss%2C_a_member_of_Coast_Guard_Auxiliary_Flotilla_8-2_located_in_Cape_May%2C_inspects_a_life_jacket_during_a_vessel_safety_check.jpg) — U.S. Coast Guard / Petty Officer 3rd Class Jonathan Lindberg · [Public domain (U.S. Coast Guard)](https://commons.wikimedia.org/wiki/Template:PD-USCG)
 - [Aerial view of Walvis Bay](https://commons.wikimedia.org/wiki/File:Walvis_Bay_aerial.jpg) — Brian McMorrow · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)
 - [Cargo ship at berth in Lomé](https://commons.wikimedia.org/wiki/File:Accostage_d%27un_navire_au_port_de_Lom%C3%A9.jpg) — Baname LARE · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+## Video production files
+
+The Python scripts document the original Windows editing session. They depend on local Excel captures, a practice installation and separately supplied music. The capture helpers target a specific desktop session and can send keystrokes to Excel. Review window identifiers before using them.
+
+With the original inputs available, run the following from the repository root using Python with Pillow, OpenCV, PyMuPDF, qrcode and pywin32. The render also uses FFmpeg and FFprobe installed through WinGet.
+
+1. Run `python DemoVideo/make.py` and `python DemoVideo/verify.py` to build and check the original scenes.
+2. Run `python DemoVideo/publish.py` to create the 4:38 base cut and captions under `DemoVideo/frames`. The older `credits.py` is an alternate credit draft.
+3. Run `python DemoVideo/render_vba.py` and `python DemoVideo/check_vba.py` to render the five-minute cut and check each transition and both QR codes. The files under `DemoVideo/frames/vba` are previews for review before replacing the published files.

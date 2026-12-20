@@ -1,0 +1,653 @@
+[
+ [
+  5,
+  "A morning at Apapa",
+  "NIGERIAN PORT OPERATIONS",
+  "cover",
+  null,
+  "How do 161 source records become a morning briefing?",
+  null
+ ],
+ [
+  5,
+  "Before you start",
+  "EXCEL  /  WORKBOOK SETUP",
+  "sheet1",
+  [
+   5,
+   6,
+   510,
+   213
+  ],
+  "Open the installed operator workbook. The Home buttons use Excel macros.",
+  [
+   7,
+   24,
+   41,
+   45
+  ]
+ ],
+ [
+  5,
+  "Before you start",
+  "EXCEL  /  WORKBOOK SETUP",
+  "menu",
+  null,
+  "Select File in the top left, then choose Info.",
+  null
+ ],
+ [
+  6,
+  "Before you start",
+  "EXCEL  /  WORKBOOK SETUP",
+  "enable",
+  null,
+  "If Excel shows a security warning, enable content only for a workbook you trust.",
+  null
+ ],
+ [
+  5,
+  "Before you start",
+  "EXCEL  /  WORKBOOK SETUP",
+  "enable",
+  null,
+  "If your organisation blocks macros, contact your administrator. Leave global settings unchanged.",
+  null
+ ],
+ [
+  5,
+  "Before you start",
+  "EXCEL  /  WORKBOOK SETUP",
+  "controls",
+  [
+   17,
+   247,
+   675,
+   300
+  ],
+  "Return to Home and choose Preview draft to check that the button works.",
+  [
+   239,
+   282,
+   453,
+   300
+  ]
+ ],
+ [
+  5,
+  "Before you start",
+  "EXCEL  /  WORKBOOK SETUP",
+  "pdf1",
+  [
+   70,
+   47,
+   730,
+   298
+  ],
+  "Look for the Daily brief. Close the preview to start the morning review.",
+  null
+ ],
+ [
+  7,
+  "01   Home",
+  "DUTY OFFICER",
+  "sheet1",
+  [
+   17,
+   109,
+   677,
+   386
+  ],
+  "Check the date, time and draft status first. This is an archived morning snapshot of Apapa.",
+  [
+   20,
+   164,
+   400,
+   200
+  ]
+ ],
+ [
+  7,
+  "01   Home",
+  "DUTY OFFICER",
+  "sheet1",
+  [
+   18,
+   200,
+   675,
+   389
+  ],
+  "Of 161 source rows, 33 remain after checks. A vessel can appear more than once.",
+  [
+   19,
+   202,
+   456,
+   249
+  ]
+ ],
+ [
+  7,
+  "01   Home",
+  "DUTY OFFICER",
+  "opening",
+  [
+   16,
+   247,
+   569,
+   384
+  ],
+  "Read the chart by list. Three expected, one awaiting, six berthed and 23 departed.",
+  [
+   293,
+   264,
+   566,
+   371
+  ]
+ ],
+ [
+  7,
+  "02   Executive Summary",
+  "PORT MANAGER",
+  "sheet2",
+  [
+   18,
+   109,
+   523,
+   320
+  ],
+  "Why were 128 rows excluded? Start with the totals, then read across each shipping list.",
+  [
+   270,
+   170,
+   392,
+   207
+  ]
+ ],
+ [
+  8,
+  "02   Executive Summary",
+  "PORT MANAGER",
+  "sheet2",
+  [
+   18,
+   217,
+   523,
+   387
+  ],
+  "There are 80 held records, 46 vacant labels, one duplicate and one unresolved link.",
+  [
+   18,
+   298,
+   521,
+   317
+  ]
+ ],
+ [
+  7,
+  "02   Executive Summary",
+  "PORT MANAGER",
+  "sheet2",
+  [
+   192,
+   144,
+   523,
+   285
+  ],
+  "The 20.5% figure is the share of rows retained. It tells you nothing about port efficiency.",
+  [
+   393,
+   171,
+   520,
+   207
+  ]
+ ],
+ [
+  6,
+  "03   Vessel Schedule",
+  "MARINE OPERATIONS OFFICER",
+  "sheet3",
+  [
+   18,
+   109,
+   615,
+   356
+  ],
+  "A shipping agent asks about AFRICAN STORK. Open the Vessel filter and search by name.",
+  [
+   127,
+   229,
+   223,
+   252
+  ]
+ ],
+ [
+  8,
+  "03   Vessel Schedule",
+  "MARINE OPERATIONS OFFICER",
+  "filter3",
+  [
+   17,
+   167,
+   613,
+   282
+  ],
+  "The expected list shows ENL Consortium on 21 December at 08:21. Confirm the time zone with the terminal.",
+  [
+   128,
+   249,
+   607,
+   273
+  ]
+ ],
+ [
+  7,
+  "03   Vessel Schedule",
+  "MARINE OPERATIONS OFFICER",
+  "sheet3",
+  [
+   18,
+   197,
+   615,
+   345
+  ],
+  "EA JERSEY has an earlier expected date. Ask the agent for an update before calling it overdue.",
+  [
+   19,
+   249,
+   610,
+   272
+  ]
+ ],
+ [
+  7,
+  "04   Berth Monitor",
+  "BERTH PLANNER",
+  "sheet4",
+  [
+   17,
+   110,
+   620,
+   360
+  ],
+  "Filter by Location before discussing a berth. The 46 vacant labels cannot confirm live availability.",
+  [
+   222,
+   228,
+   310,
+   251
+  ]
+ ],
+ [
+  7,
+  "04   Berth Monitor",
+  "BERTH PLANNER",
+  "filter4",
+  [
+   18,
+   168,
+   614,
+   302
+  ],
+  "At ABTL-Berth 2, GENCO WEATHERLY appears twice. One entry is flagged as a duplicate.",
+  [
+   123,
+   251,
+   390,
+   294
+  ]
+ ],
+ [
+  6,
+  "04   Berth Monitor",
+  "BERTH PLANNER",
+  "filter4",
+  [
+   17,
+   229,
+   612,
+   297
+  ],
+  "Confirm occupancy and timing with the terminal before assigning another vessel.",
+  null
+ ],
+ [
+  7,
+  "05   Cargo Analysis",
+  "LOGISTICS MANAGER",
+  "sheet5",
+  [
+   18,
+   110,
+   600,
+   350
+  ],
+  "Keep expected and awaiting imports separate. Compare metric tonnes only with other tonnes.",
+  [
+   19,
+   170,
+   463,
+   201
+  ]
+ ],
+ [
+  7,
+  "05   Cargo Analysis",
+  "LOGISTICS MANAGER",
+  "filter5",
+  [
+   18,
+   229,
+   600,
+   388
+  ],
+  "Gypsum accounts for 31,340 of the 56,340 expected tonnes. Check bulk storage and truck capacity.",
+  [
+   149,
+   268,
+   593,
+   285
+  ]
+ ],
+ [
+  7,
+  "05   Cargo Analysis",
+  "LOGISTICS MANAGER",
+  "filter5",
+  [
+   17,
+   229,
+   599,
+   388
+  ],
+  "Plan separately for 20,000 tonnes of diesel and 5,000 tonnes of wheat. These are expected quantities.",
+  null
+ ],
+ [
+  7,
+  "06   Performance",
+  "OPERATIONS MANAGER",
+  "sheet6",
+  [
+   18,
+   110,
+   504,
+   301
+  ],
+  "Only one December morning was captured. We cannot infer the queue at 17:00 from an 08:49 snapshot.",
+  [
+   18,
+   239,
+   502,
+   282
+  ]
+ ],
+ [
+  7,
+  "06   Performance",
+  "OPERATIONS MANAGER",
+  "sheet6",
+  [
+   18,
+   214,
+   504,
+   388
+  ],
+  "Turnaround needs a verified arrival and departure for the same visit. Missing figures stay unavailable.",
+  [
+   20,
+   318,
+   501,
+   340
+  ]
+ ],
+ [
+  7,
+  "06   Performance",
+  "SYNTHETIC EXAMPLE",
+  "sample6",
+  [
+   17,
+   109,
+   623,
+   278
+  ],
+  "Switch to Sample to see the calculation. The two test visits lasted 26 and 28 hours.",
+  [
+   241,
+   213,
+   301,
+   271
+  ]
+ ],
+ [
+  6,
+  "06   Performance",
+  "SYNTHETIC EXAMPLE",
+  "sample6",
+  [
+   17,
+   150,
+   422,
+   271
+  ],
+  "The median is 27 hours. This example uses invented visits and says nothing about actual Apapa delays.",
+  [
+   78,
+   179,
+   302,
+   200
+  ]
+ ],
+ [
+  7,
+  "07   Exceptions",
+  "DATA REVIEWER",
+  "sheet7",
+  [
+   17,
+   109,
+   738,
+   386
+  ],
+  "Review 82 exceptions. The 46 vacant labels are counted separately.",
+  [
+   19,
+   170,
+   618,
+   211
+  ]
+ ],
+ [
+  7,
+  "07   Exceptions",
+  "DATA REVIEWER",
+  "filter7",
+  [
+   17,
+   170,
+   740,
+   370
+  ],
+  "Filter Treatment to Duplicate. Choose Open source row to trace GENCO WEATHERLY back to the schedule.",
+  [
+   613,
+   250,
+   735,
+   271
+  ]
+ ],
+ [
+  6,
+  "07   Exceptions",
+  "DATA REVIEWER",
+  "filter7",
+  [
+   16,
+   230,
+   665,
+   371
+  ],
+  "Record your evidence in the draft notes. Only Record decision on Home creates a formal decision.",
+  [
+   18,
+   289,
+   620,
+   355
+  ]
+ ],
+ [
+  6,
+  "08   Reports",
+  "REPORTING OFFICER",
+  "sheet8",
+  [
+   17,
+   111,
+   503,
+   309
+  ],
+  "Choose Daily, Weekly or Monthly to match the meeting. Each page includes its own source references.",
+  [
+   258,
+   185,
+   452,
+   205
+  ]
+ ],
+ [
+  7,
+  "08   Reports",
+  "REPORTING OFFICER",
+  "pdf1",
+  [
+   69,
+   166,
+   731,
+   438
+  ],
+  "Daily briefing. Explain the listed rows, flag possible overdue dates and say why the queue is unavailable.",
+  null
+ ],
+ [
+  7,
+  "08   Reports",
+  "REPORTING OFFICER",
+  "pdf2",
+  [
+   69,
+   176,
+   731,
+   445
+  ],
+  "Weekly meeting. Only one date has a snapshot. There is no reliable week-to-week queue comparison.",
+  null
+ ],
+ [
+  7,
+  "08   Reports",
+  "REPORTING OFFICER",
+  "pdf3",
+  [
+   69,
+   166,
+   731,
+   440
+  ],
+  "Monthly review. Coverage is 3.2% of December. Expected imports cannot establish monthly throughput.",
+  null
+ ],
+ [
+  6,
+  "From draft to PDF",
+  "SAMPLE  /  REVIEW WORKFLOW",
+  "samplebtn",
+  [
+   17,
+   154,
+   473,
+   286
+  ],
+  "In Sample, choose Refresh and validate. It rechecks saved records. Each refresh needs a new review.",
+  [
+   18,
+   235,
+   244,
+   250
+  ]
+ ],
+ [
+  6,
+  "From draft to PDF",
+  "SAMPLE  /  REVIEW WORKFLOW",
+  "samplebtn",
+  [
+   17,
+   162,
+   473,
+   288
+  ],
+  "Preview the draft. Submit for review and save the identifier shown in the console.",
+  [
+   244,
+   235,
+   470,
+   250
+  ]
+ ],
+ [
+  7,
+  "From draft to PDF",
+  "SAMPLE  /  REVIEW WORKFLOW",
+  "samplebtn",
+  [
+   17,
+   162,
+   473,
+   288
+  ],
+  "The reviewer selects Record decision, enters the identifier and gives a reason. Check Decision history.",
+  [
+   245,
+   250,
+   470,
+   266
+  ]
+ ],
+ [
+  6,
+  "From draft to PDF",
+  "SAMPLE  /  REVIEW WORKFLOW",
+  "samplebtn",
+  [
+   17,
+   162,
+   473,
+   288
+  ],
+  "Choose Export approved PDF only after approval. The identifier must match the current validation.",
+  [
+   245,
+   266,
+   470,
+   281
+  ]
+ ],
+ [
+  7,
+  "From draft to PDF",
+  "SAMPLE  /  REVIEW WORKFLOW",
+  "proof",
+  null,
+  "Check the sample label, decision and review identifier on all three pages. No public report was approved.",
+  null
+ ],
+ [
+  7,
+  "Morning handover",
+  "APAPA  /  19 DECEMBER 2026",
+  "end",
+  null,
+  "Confirm the vessel schedule, verify berth availability and follow up on the held records.",
+  null
+ ]
+]
