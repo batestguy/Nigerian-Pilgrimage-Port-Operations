@@ -30,6 +30,11 @@ try{
  $pdf=Get-ChildItem "$state\*.pdf"
  $pdfHash=(Get-FileHash $pdf.FullName).Hash
  $text=pdftotext -layout $pdf.FullName - | Out-String
+ $pages=@($text.Split([char]12) | Where-Object {$_.Trim()})
+ if($LASTEXITCODE -ne 0 -or $pages.Count -ne 3){throw 'Expected three readable PDF pages'}
+ foreach($page in $pages){
+  if($page -notmatch 'FOR DEMONSTRATION ONLY' -or $page -notmatch 'Approved with note' -or $page -notmatch $id -or $page -notmatch 'Sample-Apapa-Synthetic01'){throw 'Missing sample or decision evidence on a PDF page'}
+ }
  if(([regex]::Matches($text,'Approved with note')).Count -ne 3 -or $text -notmatch $id -or $text -match 'None recorded'){throw 'Decision label missing'}
  $lock=[IO.File]::Open("$work\Operations\Operator.lock",'Open','ReadWrite','None')
  try{Assert-Stopped {& $op Sample Export -Run $id} 'other running operations'}finally{$lock.Dispose()}
@@ -44,6 +49,10 @@ try{
  $source | Set-Content $op
  Set-Content "$work\Measures.pq" 'error "Intentional query failure"'
  Assert-Stopped {& $op Sample Refresh} 'Stopped Refresh'
+ Assert-Stopped {& $op Sample Export -Run $id} 'Incomplete refresh'
+ Copy-Item "$PSScriptRoot\Measures.pq" "$work\Measures.pq" -Force
+ & $op Sample Refresh
+ Assert-Stopped {& $op Sample Export -Run $id} 'Different refresh'
  if((Get-FileHash $archive).Hash -ne $hash -or (Get-FileHash $pdf.FullName).Hash -ne $pdfHash -or @(Get-ChildItem "$state\*.pdf").Count -ne 1){throw 'Existing output changed'}
  'Synthetic approval, export and recovery checks passed'
 }finally{

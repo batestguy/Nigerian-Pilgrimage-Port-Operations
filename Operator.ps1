@@ -12,9 +12,14 @@ $root=$PSScriptRoot
 $dir="$root\$Mode\Reports"
 $register="$root\$Mode\Archive\$capture\Register.xlsx"
 $registerHash=if($sample){'4110606015785C5A7214C461CB67C51FE7D9EA16928E50D5AC8FD98A8106B9EC'}else{'DE4417040C6C2D6FDE7FF7685F9BC9C0F9D981A1164D17B12CDD9B78872D4E48'}
-$stamp=if($sample){'20261219T154524834Z'}else{'20261219T154552225Z'}
-$dashboard="$dir\$Mode-Apapa-2026-12-$capture-Draft-$stamp.xlsx"
-$dashboardHash=if($sample){'310128494850791D3E8107F1F40D63D7AAC395B3F6241760D8C437B89A66B6F2'}else{'A8E3C8D7CECDBFBC46D7E876399E1982817E9D2C14A8A8F87951CAC01BFEED79'}
+if($sample){
+ $dashboard="$dir\Sample-Apapa-2026-12-$capture-Draft-20261219T154524834Z.xlsx"
+ $dashboardHash='310128494850791D3E8107F1F40D63D7AAC395B3F6241760D8C437B89A66B6F2'
+}else{
+ . "$root\ReportStamp.ps1"
+ $dashboard="$dir\Public-Modern-17.xlsm"
+ $dashboardHash=$publicTemplateHash
+}
 $state="$root\Operations\$Mode"
 $null=New-Item -ItemType Directory -Force $state
 $token=[guid]::NewGuid().ToString()
@@ -74,6 +79,9 @@ function Export-Decision($record){
  Open-Office
  $book=$excel.Workbooks.Open($dashboard,0,$true)
  $sheet=$book.Sheets.Item('Reports')
+ if(!$sample){
+  Set-PublicStamp $sheet $capture "$($record.Status) | $($record.Reviewer) | $($record.UTC)" "$Run"
+ }else{
  $banner=if($sample){'SAMPLE — FOR DEMONSTRATION ONLY | '}else{''}
  foreach($offset in 0,24,48){
   if($sheet.Range("A$($offset+5)").Text -ne "Run ID $capture"){throw 'Wrong report mode'}
@@ -81,6 +89,7 @@ function Export-Decision($record){
   $sheet.Range("A$($offset+3):H$($offset+3)").ShrinkToFit=$true
   $sheet.Range("A$($offset+5)").Value2="$capture | Review $Run"
   $sheet.Range("A$($offset+5):F$($offset+5)").ShrinkToFit=$true
+ }
  }
  $out="$state\$Mode-Apapa-2026-12-$Run-$token.pdf"
  $null=New-Item -ItemType Directory -Force "$state\Staging"

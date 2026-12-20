@@ -1,0 +1,58 @@
+[00:00:00] Automated diagnostic only. Started 2026-12-20T06:00:05.9263622+01:00. PowerShell 7.7.1
+[00:00:00] Log D:\VBAPilgrimage\Apapa-Pilot-17-20261220T045947Z-bca20a57\Operations\Sample\Diagnostics\Pilot-20261220-060005-926.log
+[00:00:00] Starting SampleControls
+[00:00:01] Excel 16.0 build 19127
+[00:00:02] PASS SampleControls
+[00:00:02] Starting Check
+[00:00:07] Public counts passed
+[00:00:08] Sample counts passed
+[00:00:18] Expected FAILED Missing header
+[00:00:18] Awaiting FAILED File or Folder: Could not find a part of the path 'D:\VBAPilgrimage\Apapa-Pilot-17-20261220T045947Z-bca20a57\Sample\Incoming\Apapa\MissingTest\input.csv'.
+[00:00:18] Berthed Confirmed empty
+[00:00:18] Departed Confirmed empty
+[00:00:20] PASS Check
+[00:00:20] Starting CheckArchive
+[00:00:21] Raw HTML excluded from distribution. Checking archived datasets only.
+[00:00:23] Two distinct test visits passed
+[00:00:24] 161 references passed. 46 vacancy labels reconstructed.
+[00:00:24] Public-Apapa-20261219T074931Z-Berthed-49 Public-Apapa-20261219T074931Z-Departed-41 Held for source checks
+[00:00:26] PASS CheckArchive
+[00:00:27] Starting CheckMeasures
+[00:00:35] Sample measures passed
+[00:00:35] Public measures passed
+[00:00:35] PASS CheckMeasures
+[00:00:35] Starting Forecast
+[00:00:39] Public checks passed
+[00:00:39] Sample checks passed
+[00:00:43] PASS Forecast
+[00:00:43] Starting CheckReview
+[00:00:46]
+[00:00:46] Mode                 : Public
+[00:00:46] Scope                : Apapa December 2026 fixed draft v1
+[00:00:46] CaptureAgeHours      : 21.1891554564167
+[00:00:46] SourcePublicationAge : Unknown
+[00:00:46] WaitThreshold        : Disabled
+[00:00:46] Warnings             : Verify possible overdue estimates in Expected rows 1-4 dated before capture day and row 5 dated
+[00:00:46]                        on capture day. Clock zones unknown. Exclude held times, ambiguous quantities and unresolved
+[00:00:46]                        links. No visit or queue claims.
+[00:00:46] Hold                 :
+[00:00:46] Hashes               : {6BF15DE126F0DD1B3BC23704D730E4BF7EF037D3DE4CBD1CC596CC8F985DE22F,
+[00:00:46]                        BA21754D806D12AD32C2C1D2B887A59904943BBC04A048794DD251138B82AE00}
+[00:00:46]
+[00:00:46] Synthetic review checks passed
+[00:00:46] PASS CheckReview
+[00:00:46] Starting CheckDashboard
+[00:00:51] Sample passed filters, trace, totals and PDF checks
+[00:00:52] Public passed filters, trace, totals and PDF checks
+[00:00:52] PASS CheckDashboard
+[00:00:52] Starting CheckModern
+[00:01:02] Passed workbook and report checks
+[00:01:05] PASS CheckModern
+[00:01:05] Starting CheckOperator
+[00:01:33] Verified Sample-Apapa-Synthetic01.
+[00:01:38] Created %TEMP%\ApapaOps-d79b9a97-2e60-435d-a70c-902483164556\Operations\Sample\Sample-Apapa-2026-12-066cdfec-8bdc-447b-bb97-952385b7a912-c02f70d9-a9c9-43b0-9f2b-348c1035ba78.pdf
+[00:02:33] Verified Sample-Apapa-Synthetic01.
+[00:02:33] Synthetic approval, export and recovery checks passed
+[00:02:35] PASS CheckOperator
+[00:02:35] Finished 2026-12-20T06:02:41.0881486+01:00. Elapsed 00:02:35.1691356.
+[00:02:35] All nine automated checks passed. Human trial and release decisions remain separate.

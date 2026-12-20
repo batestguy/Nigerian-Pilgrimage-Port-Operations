@@ -15,6 +15,7 @@ try{
   "$mode counts passed"
   if($mode -eq 'Sample'){
    $q=$b.Queries.Item(1)
+   $q.Formula=$q.Formula.Replace('D:\VBAPilgrimage',$PSScriptRoot)
    $q.Formula=$q.Formula.Replace('file = root & name','file = root & (if name="Awaiting" then "MissingTest" else name)').Replace('SHIP|IMONUMBER|TERMINAL','SHIP|IMONUMBER|MissingHeader')
    $null=$t.QueryTable.Refresh($false)
    $v=$t.Range.Value2

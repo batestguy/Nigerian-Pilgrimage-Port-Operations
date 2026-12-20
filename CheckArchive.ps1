@@ -1,6 +1,21 @@
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
-& ./Archive.ps1
+if(Test-Path ./SHA256SUMS.txt){
+ if((Get-FileHash Capture.csv).Hash -ne 'C8B00DF58511E1C24B7DE87E3CADA695FAD33B12996B2F276FB23A5DE11187EF'){throw 'Changed capture manifest'}
+ foreach($run in 'Sample-Apapa-Synthetic01','Public-Apapa-20261219T074931Z'){
+  $mode=$run.Split('-')[0]
+  $base="$mode/Archive/$run"
+  $entries=@(Import-Csv Capture.csv | Where-Object {$_.File.StartsWith("$mode\")})
+  if(Compare-Object $entries (Import-Csv "$base/Manifest.csv") -Property File,Hash){throw 'Manifest mismatch'}
+  foreach($entry in $entries){
+   if($entry.File -eq 'Public\Archive\apapa-20261219T074931Z.html'){'Raw HTML excluded from distribution. Checking archived datasets only.';continue}
+   foreach($file in $entry.File,"$base/$($entry.File)"){
+    if((Get-FileHash -LiteralPath $file).Hash -ne $entry.Hash){throw "Changed $file"}
+   }
+  }
+  if((Get-FileHash "$base/Register.xlsx").Hash -ne (Get-Content "$base/Register.sha256")){throw 'Changed register'}
+ }
+}else{& ./Archive.ps1}
 $x=New-Object -ComObject Excel.Application
 $x.DisplayAlerts=$false
 try{

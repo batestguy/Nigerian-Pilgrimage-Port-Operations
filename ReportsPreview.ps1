@@ -99,6 +99,7 @@ $s.Range('A32:H34').Font.Size=10
 $s.Range('A34').Value2='Snapshot'
 foreach($col in 2..8){$s.Cells.Item(34,$col).Value2='No capture'}
 $s.Range('G34').Value2='08:49 WAT'
+$s.Range('H33:H34').Value2='Not yet due'
 Paint 'A32:H32' $paper
 Paint 'A33:H33' $white
 Paint 'A34:H34' $paper
@@ -116,13 +117,13 @@ foreach($i in 0..3){
  Set-SummaryBlock "E$r`:F$r" @('14 to 20 Dec','1 of 7  (14.3%)','0 of 7','Unavailable')[$i] $bg $purple 11
  Set-SummaryBlock "G$r`:H$r" @('7 to 13 Dec','0 of 7','0 of 7','Unavailable')[$i] $bg $purple 11
 }
-Set-ReportLine 41 'Only 19 December has a saved snapshot. Neither week has a verified 17:00 count.' $paper $purple 11
+Set-ReportLine 41 'Coverage uses all seven days. Sunday 20 December falls after the 19 December snapshot.' $paper $purple 11
 Set-ReportLine 42 'The 33 listed rows support follow-up for that morning only. A weekly change cannot be calculated.' $white $purple 10
-Set-ReportLine 55 'DECEMBER COVERAGE     /     One morning in Apapa' $purple $white 11
+Set-ReportLine 55 'DECEMBER COVERAGE     /     As of 19 December 2026' $purple $white 11
 $s.Range('A56:H63').UnMerge()
 $s.Range('A56:H63').Clear() | Out-Null
 Set-SummaryBlock 'A56:C56' '1 of 31 dates' $violet $white 15
-Set-SummaryBlock 'A57:C57' 'Snapshot coverage  /  3.2%' $violet $white 10
+Set-SummaryBlock 'A57:C57' '3.2% of the full calendar month' $violet $white 10
 Set-SummaryBlock 'D56:F56' '56,340 MT' $cyan $purple 15
 Set-SummaryBlock 'D57:F57' 'Listed expected imports' $cyan $purple 10
 Set-SummaryBlock 'G56:H56' 'Unavailable' $paper $purple 13

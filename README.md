@@ -1,5 +1,11 @@
 # Nigerian Port Operations Sentinel
 
+## Version 17 handover
+
+Start with [the operator guide](START.md), [project handoff](PROJECT_CONTEXT.md) and [current reports](Public/Reports/Modern-Reports-17.pdf). The integrated public export requires a fresh review. Sample retains the synthetic layout. The owner confirmed that enabling content restored access to the macros. Record the [captioned demo](DEMO.md) before the final [operator trial](STAGE8.md).
+
+## Historical implementation notes through Version 16
+
 An Excel pilot for reviewing a Nigerian Ports Authority shipping snapshot from Apapa. The project covers import through Stage 7 operator controls. The original pilgrimage proposal is retained as project history.
 
 ## Stage 7B • Modern Digital public dashboard

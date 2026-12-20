@@ -5,7 +5,9 @@ $x=New-Object -ComObject Excel.Application
 $x.DisplayAlerts=$false
 $x.EnableEvents=$false
 try{
- $b=$x.Workbooks.Open("$pwd\Public\Reports\Public-Modern-$Version.xlsm",0,$true)
+ $file="$pwd\Public\Reports\Public-Modern-$Version.xlsm"
+ if(Test-Path "Public/Reports/Public-Operator-$Version.xlsm"){$file="$pwd\Public\Reports\Public-Operator-$Version.xlsm"}
+ $b=$x.Workbooks.Open($file,0,$true)
  $prefix="'$($b.Name)'!"
  if($x.Run($prefix+'CheckedMode') -ne 'Public'){throw 'Wrong mode'}
  $null=$x.Run($prefix+'ValidateSummary','Public')
