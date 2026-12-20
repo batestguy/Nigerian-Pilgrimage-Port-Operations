@@ -1,0 +1,198 @@
+1
+00:00:00,000 --> 00:00:12,000
+Track vessels, plan cargo handling and prepare the morning briefing.
+github.com/batestguy
+
+2
+00:00:12,000 --> 00:00:17,000
+How do 161 source records become a morning briefing?
+
+3
+00:00:17,000 --> 00:00:22,000
+Open the installed operator workbook. The Home buttons use Excel macros.
+
+4
+00:00:22,000 --> 00:00:27,000
+Select File in the top left, then choose Info.
+
+5
+00:00:27,000 --> 00:00:33,000
+If Excel shows a security warning, enable
+content only for a workbook you trust.
+
+6
+00:00:33,000 --> 00:00:38,000
+If your organisation blocks macros, contact your
+administrator. Leave global settings unchanged.
+
+7
+00:00:38,000 --> 00:00:43,000
+Return to Home and choose Preview draft to check that the button works.
+
+8
+00:00:43,000 --> 00:00:48,000
+Look for the Daily brief. Close the preview to start the morning review.
+
+9
+00:00:48,000 --> 00:00:55,000
+Check the date, time and draft status first. This
+is an archived morning snapshot of Apapa.
+
+10
+00:00:55,000 --> 00:01:02,000
+Of 161 source rows, 33 remain after checks.
+A vessel can appear more than once.
+
+11
+00:01:02,000 --> 00:01:09,000
+Read the chart by list. Three expected, one
+awaiting, six berthed and 23 departed.
+
+12
+00:01:09,000 --> 00:01:16,000
+Why were 128 rows excluded? Start with the
+totals, then read across each shipping list.
+
+13
+00:01:16,000 --> 00:01:24,000
+There are 80 held records, 46 vacant labels,
+one duplicate and one unresolved link.
+
+14
+00:01:24,000 --> 00:01:31,000
+The 20.5% figure is the share of rows retained.
+It tells you nothing about port efficiency.
+
+15
+00:01:31,000 --> 00:01:37,000
+A shipping agent asks about AFRICAN STORK.
+Open the Vessel filter and search by name.
+
+16
+00:01:37,000 --> 00:01:45,000
+The expected list shows ENL Consortium on 21 December
+at 08:21. Confirm the time zone with the terminal.
+
+17
+00:01:45,000 --> 00:01:52,000
+EA JERSEY has an earlier expected date. Ask the
+agent for an update before calling it overdue.
+
+18
+00:01:52,000 --> 00:01:59,000
+Filter by Location before discussing a berth. The
+46 vacant labels cannot confirm live availability.
+
+19
+00:01:59,000 --> 00:02:06,000
+At ABTL-Berth 2, GENCO WEATHERLY appears
+twice. One entry is flagged as a duplicate.
+
+20
+00:02:06,000 --> 00:02:12,000
+Confirm occupancy and timing with the
+terminal before assigning another vessel.
+
+21
+00:02:12,000 --> 00:02:19,000
+Keep expected and awaiting imports separate.
+Compare metric tonnes only with other tonnes.
+
+22
+00:02:19,000 --> 00:02:26,000
+Gypsum accounts for 31,340 of the 56,340 expected
+tonnes. Check bulk storage and truck capacity.
+
+23
+00:02:26,000 --> 00:02:33,000
+Plan separately for 20,000 tonnes of diesel and 5,000
+tonnes of wheat. These are expected quantities.
+
+24
+00:02:33,000 --> 00:02:40,000
+Only one December morning was captured. We cannot
+infer the queue at 17:00 from an 08:49 snapshot.
+
+25
+00:02:40,000 --> 00:02:47,000
+Turnaround needs a verified arrival and departure
+for the same visit. Missing figures stay unavailable.
+
+26
+00:02:47,000 --> 00:02:54,000
+Switch to Sample to see the calculation.
+The two test visits lasted 26 and 28 hours.
+
+27
+00:02:54,000 --> 00:03:00,000
+The median is 27 hours. This example uses invented
+visits and says nothing about actual Apapa delays.
+
+28
+00:03:00,000 --> 00:03:07,000
+Review 82 exceptions. The 46 vacant labels are counted separately.
+
+29
+00:03:07,000 --> 00:03:14,000
+Filter Treatment to Duplicate. Choose Open source
+row to trace GENCO WEATHERLY back to the schedule.
+
+30
+00:03:14,000 --> 00:03:20,000
+Record your evidence in the draft notes. Only
+Record decision on Home creates a formal decision.
+
+31
+00:03:20,000 --> 00:03:26,000
+Choose Daily, Weekly or Monthly to match the
+meeting. Each page includes its own source references.
+
+32
+00:03:26,000 --> 00:03:33,000
+Daily briefing. Explain the listed rows, flag possible
+overdue dates and say why the queue is unavailable.
+
+33
+00:03:33,000 --> 00:03:40,000
+Weekly meeting. Only one date has a snapshot.
+There is no reliable week-to-week queue comparison.
+
+34
+00:03:40,000 --> 00:03:47,000
+Monthly review. Coverage is 3.2% of December.
+Expected imports cannot establish monthly throughput.
+
+35
+00:03:47,000 --> 00:03:53,000
+In Sample, choose Refresh and validate. It rechecks
+saved records. Each refresh needs a new review.
+
+36
+00:03:53,000 --> 00:03:59,000
+Preview the draft. Submit for review and
+save the identifier shown in the console.
+
+37
+00:03:59,000 --> 00:04:06,000
+The reviewer selects Record decision, enters the
+identifier and gives a reason. Check Decision history.
+
+38
+00:04:06,000 --> 00:04:12,000
+Choose Export approved PDF only after approval.
+The identifier must match the current validation.
+
+39
+00:04:12,000 --> 00:04:19,000
+Check the sample label, decision and review identifier
+on all three pages. No public report was approved.
+
+40
+00:04:19,000 --> 00:04:26,000
+Confirm the vessel schedule, verify berth
+availability and follow up on the held records.
+
+41
+00:04:26,000 --> 00:04:38,000
+Excel VBA, Power Query, data analysis, dashboard design,
+PowerShell and automated testing. github.com/batestguy

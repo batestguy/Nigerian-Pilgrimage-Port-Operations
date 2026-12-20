@@ -2,7 +2,7 @@
 
 ## Version 17 handover · 20 December 2026
 
-Begin the video with the [macro walkthrough and captions](DEMO.md). The owner confirmed that enabling content restored button access.
+The [captioned demo](DemoVideo/Guide.md) is complete. The remaining step is the [first-time operator trial](STAGE8.md). The owner confirmed that enabling content restored button access.
 
 Use [START.md](START.md) for current operating instructions. The owner approved the three report designs. The public export now uses the pinned Version 17 workbook with a fresh validation and matching approval. Sample remains synthetic. The installed copies are [Public](Public/Reports/Public-Operator-17.xlsm) and [Sample](Sample/Reports/Sample-Operator-17.xlsm). Use PackagePilot.ps1 to produce a fresh ZIP. Run RebindPilot.ps1 only in a new extraction, then CheckRelease.ps1 and Test-Pilot.ps1. The earlier handover below is historical. The demo video comes before the human trial. No public approval has been issued.
 
@@ -11,7 +11,7 @@ Use [START.md](START.md) for current operating instructions. The owner approved 
 - Keep the [tested ZIP](Apapa-Pilot-17-20261220T045947Z-bca20a57.zip) with its [checksum](Apapa-Pilot-17-20261220T045947Z-bca20a57.sha256) and [test log](Apapa-Pilot-17-20261220T045947Z-bca20a57.log). It contains 93 files plus the inventory. The archive predates the macro troubleshooting notes. Keep this tested build intact. Use the current [operator guide](START.md) alongside it.
 - A fresh extraction passed all nine checks in 2 minutes 35 seconds. The handoff preflight rechecked the inventory, both sets of controls and all three marked test pages. An isolated public replay matched Version 17 and rejected validation from the older layout. The synthetic exercise covered approval, export and recovery. No actual public decision was tested or issued.
 - The owner encountered a macro warning during the walkthrough. All six actions were present. File → Info → Enable Content restored access for this trusted workbook. The click-through was informal. No timed trial has started.
-- Record the captioned opening first, then tour the eight public sheets and use Sample for the decision and export demonstration. Leave the 30-minute first-time trial until after the video. Keep the unresolved public vessel link excluded and the queue unavailable.
+- The 4-minute 38-second video covers setup, all eight sheets and the synthetic export. Run the 30-minute first-time trial next. Keep the unresolved public vessel link excluded and the queue unavailable.
 - The palette comparisons and earlier report iterations are design history. Use the Version 17 operators for demonstration. Raw portal HTML, machine-local activity and review records are excluded from distribution.
 
 ## Historical handover · 19 December 2026

@@ -1,4 +1,10 @@
-# Demo opening · Enable macros in Excel
+# Version 17 walkthrough
+
+[Final video](DemoVideo/Apapa-Walkthrough.mp4) · [Chapters and credits](DemoVideo/Guide.md) · [Captions](DemoVideo/Apapa-Walkthrough.srt)
+
+The finished video runs 4 minutes 38 seconds. Both QR codes point to [batestguy](https://github.com/batestguy). The opening below is the original shot plan. The final Excel section begins at 00:17 and illustrates the security prompt.
+
+## Demo opening · Enable macros in Excel
 
 Show this before the dashboard tour. The owner confirmed that enabling content resolved the button error in Excel on 20 December 2026.
 
