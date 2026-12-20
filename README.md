@@ -2,7 +2,7 @@
 
 **An Excel workbook for turning Apapa shipping lists into a morning briefing.** Find a vessel, check a berth, compare incoming cargo and trace a disputed record before a report goes to management.
 
-[![Watch the 4-minute 38-second Apapa walkthrough, from opening Excel to reviewing a sample PDF](docs/screenshots/demo.png)](https://raw.githubusercontent.com/batestguy/Nigerian-Pilgrimage-Port-Operations/main/DemoVideo/Apapa-Walkthrough.mp4)
+[![Watch the 5-minute Apapa walkthrough, from opening Excel to reviewing a sample PDF](docs/screenshots/demo.png)](https://raw.githubusercontent.com/batestguy/Nigerian-Pilgrimage-Port-Operations/main/DemoVideo/Apapa-Walkthrough.mp4)
 
 **[▶ Watch the demo](https://raw.githubusercontent.com/batestguy/Nigerian-Pilgrimage-Port-Operations/main/DemoVideo/Apapa-Walkthrough.mp4)** · [Download MP4](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/DemoVideo/Apapa-Walkthrough.mp4) · [English captions](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/DemoVideo/Apapa-Walkthrough.srt) · [Chapters and credits](DemoVideo/Guide.md)
 
@@ -24,6 +24,8 @@ Created by [batestguy](https://github.com/batestguy) · Version 17 · Excel VBA,
 [Excel VBA in action](#excel-vba-in-action) · [Setup guide](START.md) · [Workbook tour](#workbook-tour) · [Data files](#data-files) · [Validation](#validation-and-recovery)
 
 ## Excel VBA in action
+
+**VBA in the [walkthrough](DemoVideo/Guide.md#chapters)** · 00:43 Preview draft · 04:00 Refresh and validate · 04:27 Export approved PDF
 
 [Browse all eight VBA modules](VBA/) · [Download the macro-enabled workbook](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Public-Operator-17.xlsm) · [Get the working package](#downloads)
 

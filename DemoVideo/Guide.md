@@ -1,6 +1,6 @@
 # A morning at Apapa
 
-[Watch the walkthrough](https://raw.githubusercontent.com/batestguy/VBAPilgrimage/main/DemoVideo/Apapa-Walkthrough.mp4) · [English captions](Apapa-Walkthrough.srt) · [batestguy on GitHub](https://github.com/batestguy)
+[Watch the walkthrough](https://raw.githubusercontent.com/batestguy/Nigerian-Pilgrimage-Port-Operations/main/DemoVideo/Apapa-Walkthrough.mp4) · [English captions](Apapa-Walkthrough.srt) · [batestguy on GitHub](https://github.com/batestguy)
 
 The 19 December 2026 Apapa snapshot is archived. The sample visits and demonstration decision are synthetic. The operational roles illustrate how the workbook could be used.
 
@@ -8,23 +8,31 @@ The 19 December 2026 Apapa snapshot is archived. The sample visits and demonstra
 
 | Start | Topic |
 |---|---|
-| 00:00 | Project purpose and GitHub |
+| 00:00 | Project purpose • batestguy |
 | 00:12 | A morning at Apapa • NIGERIAN PORT OPERATIONS |
 | 00:17 | Before you start • EXCEL  /  WORKBOOK SETUP |
-| 00:48 | 01   Home • DUTY OFFICER |
-| 01:09 | 02   Executive Summary • PORT MANAGER |
-| 01:31 | 03   Vessel Schedule • MARINE OPERATIONS OFFICER |
-| 01:52 | 04   Berth Monitor • BERTH PLANNER |
-| 02:12 | 05   Cargo Analysis • LOGISTICS MANAGER |
-| 02:33 | 06   Performance • OPERATIONS MANAGER |
-| 02:47 | 06   Performance • SYNTHETIC EXAMPLE |
-| 03:00 | 07   Exceptions • DATA REVIEWER |
-| 03:20 | 08   Reports • REPORTING OFFICER |
-| 03:47 | From draft to PDF • SAMPLE  /  REVIEW WORKFLOW |
-| 04:19 | Morning handover • APAPA  /  19 DECEMBER 2026 |
-| 04:26 | Skills and GitHub |
+| 00:43 | Excel VBA · Preview draft |
+| 00:50 | Daily brief preview |
+| 00:55 | 01   Home • DUTY OFFICER |
+| 01:16 | 02   Executive Summary • PORT MANAGER |
+| 01:38 | 03   Vessel Schedule • MARINE OPERATIONS OFFICER |
+| 01:59 | 04   Berth Monitor • BERTH PLANNER |
+| 02:19 | 05   Cargo Analysis • LOGISTICS MANAGER |
+| 02:40 | 06   Performance • OPERATIONS MANAGER |
+| 02:54 | 06   Performance • SYNTHETIC EXAMPLE |
+| 03:07 | 07   Exceptions • DATA REVIEWER |
+| 03:27 | 08   Reports • REPORTING OFFICER |
+| 03:54 | From draft to PDF • SAMPLE  /  REVIEW WORKFLOW |
+| 04:00 | Excel VBA · Refresh and validate |
+| 04:08 | Submit and record a decision |
+| 04:27 | Excel VBA · Export approved PDF |
+| 04:34 | Verify the sample PDF |
+| 04:41 | Morning handover • APAPA  /  19 DECEMBER 2026 |
+| 04:48 | Skills and GitHub |
 
 ## Production notes
+
+Three code excerpts from [modReports](../VBA/modReports.bas) and [modRefresh](../VBA/modRefresh.bas) show how the buttons connect to the review workflow.
 
 The walkthrough uses cropped Version 17 Excel captures, report previews, a guided pointer and captions. The security prompt is illustrated because it did not appear during capture. The disposable sample export shows the decision with the reviewer account concealed.
 
