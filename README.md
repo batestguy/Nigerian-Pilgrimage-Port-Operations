@@ -2,26 +2,44 @@
 
 **An Excel workbook for turning Apapa shipping lists into a morning briefing.** Find a vessel, check a berth, compare incoming cargo and trace a disputed record before a report goes to management.
 
-[![Watch the 4-minute 38-second Apapa walkthrough, from opening Excel to reviewing a sample PDF](docs/screenshots/demo.png)](https://raw.githubusercontent.com/batestguy/VBAPilgrimage/main/DemoVideo/Apapa-Walkthrough.mp4)
+[![Watch the 4-minute 38-second Apapa walkthrough, from opening Excel to reviewing a sample PDF](docs/screenshots/demo.png)](https://raw.githubusercontent.com/batestguy/Nigerian-Pilgrimage-Port-Operations/main/DemoVideo/Apapa-Walkthrough.mp4)
 
-**[▶ Watch the demo](https://raw.githubusercontent.com/batestguy/VBAPilgrimage/main/DemoVideo/Apapa-Walkthrough.mp4)** · [Download MP4](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/DemoVideo/Apapa-Walkthrough.mp4) · [English captions](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/DemoVideo/Apapa-Walkthrough.srt) · [Chapters and credits](DemoVideo/Guide.md)
+**[▶ Watch the demo](https://raw.githubusercontent.com/batestguy/Nigerian-Pilgrimage-Port-Operations/main/DemoVideo/Apapa-Walkthrough.mp4)** · [Download MP4](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/DemoVideo/Apapa-Walkthrough.mp4) · [English captions](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/DemoVideo/Apapa-Walkthrough.srt) · [Chapters and credits](DemoVideo/Guide.md)
 
 Created by [batestguy](https://github.com/batestguy) · Version 17 · Excel VBA, Power Query and PowerShell
 
 ## Downloads
 
-**[Download the complete working package (ZIP)](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Apapa-Pilot-17-20261220T045947Z-bca20a57.zip)** to use the operator buttons. The package contains the original templates, data and scripts. Setup creates the two local operator workbooks. For a quick look, open the PDF or an individual workbook. Standalone Excel downloads show saved results but the controls depend on the installed folder.
+**[Download the complete working package (ZIP)](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Apapa-Pilot-17-20261220T045947Z-bca20a57.zip)** to use the operator buttons. The package contains the original templates, data and scripts. Setup creates the two local operator workbooks. For a quick look, open the PDF or an individual workbook. Standalone Excel downloads show saved results but the controls depend on the installed folder.
 
 | I want to… | Download |
 |---|---|
-| Explore the Apapa snapshot | [Public Excel dashboard (.xlsm)](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Reports/Public-Operator-17.xlsm) |
-| Practise review and export with invented data | [Sample Excel dashboard (.xlsm)](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Sample/Reports/Sample-Operator-17.xlsm) |
-| Read the daily, weekly and monthly briefs without Excel | [Three-page report (.pdf)](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Reports/Modern-Reports-17.pdf) |
-| Inspect the approved visual design | [Version 17 public template (.xlsm)](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Reports/Public-Modern-17.xlsm) |
-| Check the package and test results | [SHA-256 checksum](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Apapa-Pilot-17-20261220T045947Z-bca20a57.sha256) · [Test log](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Apapa-Pilot-17-20261220T045947Z-bca20a57.log) |
-| Work with the code | [Full repository ZIP](https://github.com/batestguy/VBAPilgrimage/archive/refs/heads/main.zip) · [VBA modules](VBA/) · [Power Query intake](Apapa.pq) · [Calculations](Measures.pq) |
+| Explore the Apapa snapshot | [Public Excel dashboard (.xlsm)](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Public-Operator-17.xlsm) |
+| Practise review and export with invented data | [Sample Excel dashboard (.xlsm)](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Sample/Reports/Sample-Operator-17.xlsm) |
+| Read the daily, weekly and monthly briefs without Excel | [Three-page report (.pdf)](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Modern-Reports-17.pdf) |
+| Inspect the approved visual design | [Version 17 public template (.xlsm)](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Public-Modern-17.xlsm) |
+| Check the package and test results | [SHA-256 checksum](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Apapa-Pilot-17-20261220T045947Z-bca20a57.sha256) · [Test log](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Apapa-Pilot-17-20261220T045947Z-bca20a57.log) |
+| Work with the code | [Full repository ZIP](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/archive/refs/heads/main.zip) · [VBA modules](VBA/) · [Power Query intake](Apapa.pq) · [Calculations](Measures.pq) |
 
-[Setup guide](START.md) · [Workbook tour](#workbook-tour) · [Data files](#data-files) · [Validation](#validation-and-recovery)
+[Excel VBA in action](#excel-vba-in-action) · [Setup guide](START.md) · [Workbook tour](#workbook-tour) · [Data files](#data-files) · [Validation](#validation-and-recovery)
+
+## Excel VBA in action
+
+[Browse all eight VBA modules](VBA/) · [Download the macro-enabled workbook](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Public-Operator-17.xlsm) · [Get the working package](#downloads)
+
+### What happens when an operator clicks Refresh?
+
+[RunOperation](VBA/modRefresh.bas#L8-L43) blocks a second click while an action is running and saves Excel’s settings so it can restore them even after an error. Before handing the request to PowerShell, it calls [ValidateSummary](VBA/modValidation.bas#L4-L11) to check the vessel count, the first record’s source label and the total on the Reports sheet.
+
+[![VBA checks whether Excel is busy, validates the workbook and accepts only five operator actions.](docs/screenshots/vba-refresh.png)](VBA/modRefresh.bas#L12-L26)
+
+### How does a draft become an approved PDF?
+
+[PreviewDraft](VBA/modReports.bas#L4-L14) opens print preview in Excel and reports any error. The [review macros](VBA/modReview.bas) ask for confirmation before submission and let a reviewer record a decision. **Export approved PDF** sends the request through the same checks as Refresh. The PowerShell workflow requires a matching approval for the current validation before it creates the PDF.
+
+[![VBA opens the Reports print preview, handles preview errors and routes export through RunOperation.](docs/screenshots/vba-reports.png)](VBA/modReports.bas#L4-L14)
+
+To try the buttons, install the [complete package](#downloads) and follow the [sample review walkthrough](#from-draft-to-approved-pdf). You can read the code on GitHub without installing Excel.
 
 ## What the snapshot tells us
 
@@ -39,7 +57,7 @@ A vessel can appear on more than one list. The 33 retained rows cannot establish
 
 ## Run the workbook
 
-1. Extract the [working package](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Apapa-Pilot-17-20261220T045947Z-bca20a57.zip) into a short, writable local Windows folder. Keep its structure intact. Use desktop Excel with Power Query and PowerShell 7. Installation needs authorized access to the Excel VBA project. The checks also need Poppler's `pdftotext`.
+1. Extract the [working package](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Apapa-Pilot-17-20261220T045947Z-bca20a57.zip) into a short, writable local Windows folder. Keep its structure intact. Use desktop Excel with Power Query and PowerShell 7. Installation needs authorized access to the Excel VBA project. The checks also need Poppler's `pdftotext`.
 2. Close the pilot workbooks. In PowerShell 7, open the extracted folder and run the following commands. Run the first command only once per fresh extraction.
 
 ```powershell
@@ -107,7 +125,7 @@ Use **Daily** for the morning meeting, **Weekly** to compare coverage and **Mont
 
 ![Daily brief with navigation to the weekly and monthly pages, draft status and shipping list breakdown](docs/screenshots/reports.png)
 
-[Download all three report pages](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Reports/Modern-Reports-17.pdf) · [Sample report example](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Sample/Reports/Sample-Apapa-2026-12-Sample-Apapa-Synthetic01-Draft-20261219T154524834Z.pdf)
+[Download all three report pages](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Modern-Reports-17.pdf) · [Sample report example](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Sample/Reports/Sample-Apapa-2026-12-Sample-Apapa-Synthetic01-Draft-20261219T154524834Z.pdf)
 
 ## From draft to approved PDF
 
@@ -124,18 +142,18 @@ Public exports use the pinned Version 17 template. Public captures older than 24
 
 | Workbook or source | Public snapshot | Synthetic example |
 |---|---|---|
-| Shipping list intake | [Apapa.xlsx](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Apapa.xlsx) | [Apapa.xlsx](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Sample/Apapa.xlsx) |
-| Archived source register | [Register.xlsx](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Archive/Public-Apapa-20261219T074931Z/Register.xlsx) | [Register.xlsx](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Sample/Archive/Sample-Apapa-Synthetic01/Register.xlsx) |
-| Counts, visits, periods and cargo | [December.xlsx](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Reports/December.xlsx) | [December.xlsx](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Sample/Reports/December.xlsx) |
-| Queue and scenario calculations | [Queue-v1.xlsx](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Reports/Queue-v1.xlsx) | [Queue-v1.xlsx](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Sample/Reports/Queue-v1.xlsx) |
-| Input records | [Four shipping lists](Public/Incoming/Apapa/) | [Four test lists](Sample/Incoming/Apapa/) · [Visits.csv](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Sample/Visits.csv) |
+| Shipping list intake | [Apapa.xlsx](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Apapa.xlsx) | [Apapa.xlsx](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Sample/Apapa.xlsx) |
+| Archived source register | [Register.xlsx](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Archive/Public-Apapa-20261219T074931Z/Register.xlsx) | [Register.xlsx](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Sample/Archive/Sample-Apapa-Synthetic01/Register.xlsx) |
+| Counts, visits, periods and cargo | [December.xlsx](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/December.xlsx) | [December.xlsx](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Sample/Reports/December.xlsx) |
+| Queue and scenario calculations | [Queue-v1.xlsx](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Queue-v1.xlsx) | [Queue-v1.xlsx](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Sample/Reports/Queue-v1.xlsx) |
+| Input records | [Four shipping lists](Public/Incoming/Apapa/) | [Four test lists](Sample/Incoming/Apapa/) · [Visits.csv](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Sample/Visits.csv) |
 
-[Capture manifest](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Capture.csv) · [Source register and limitations](RESEARCH.md) · [Archive and lineage](STAGE2.md)
+[Capture manifest](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Capture.csv) · [Source register and limitations](RESEARCH.md) · [Archive and lineage](STAGE2.md)
 
 <details>
 <summary>Download individual sheet previews as PDFs</summary>
 
-[Home](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Reports/Modern-Home-17.pdf) · [Executive Summary](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Reports/Modern-Executive-17.pdf) · [Vessel Schedule](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Reports/Modern-Schedule-17.pdf) · [Berth Monitor](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Reports/Modern-Berth-17.pdf) · [Cargo Analysis](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Reports/Modern-Cargo-17.pdf) · [Performance](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Reports/Modern-Performance-17.pdf) · [Exceptions](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Reports/Modern-Exceptions-17.pdf) · [Reports](https://github.com/batestguy/VBAPilgrimage/raw/refs/heads/main/Public/Reports/Modern-Reports-17.pdf)
+[Home](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Modern-Home-17.pdf) · [Executive Summary](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Modern-Executive-17.pdf) · [Vessel Schedule](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Modern-Schedule-17.pdf) · [Berth Monitor](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Modern-Berth-17.pdf) · [Cargo Analysis](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Modern-Cargo-17.pdf) · [Performance](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Modern-Performance-17.pdf) · [Exceptions](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Modern-Exceptions-17.pdf) · [Reports](https://github.com/batestguy/Nigerian-Pilgrimage-Port-Operations/raw/refs/heads/main/Public/Reports/Modern-Reports-17.pdf)
 
 </details>
 
